@@ -1,0 +1,321 @@
+body.w3.finish {
+  --paper: #101622;
+  --white: #1a2334;
+  --dim: #222e42;
+  --line: #303d50;
+  --ink: #f4f7fb;
+  --sub: #afbdce;
+  --accent: #ffb34f;
+  --button: #182435;
+  --soft: #28354a;
+  --shadow: 0 10px 36px #02091633;
+  background-image: radial-gradient(ellipse at 14% -10%, #21354d 0, transparent 53%);
+}
+.finish .signature .sign {
+  border-radius: 12px 4px 12px 4px;
+  transform: skewX(-6deg);
+}
+.w3.finish .studioHead nav button[aria-current='page'],
+.w3.finish .seg button[aria-pressed='true'] {
+  color: #101c31;
+  background: #eff5fa;
+}
+.finish .raceTitle button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  gap: 13px;
+  padding-left: 0;
+}
+.raceTitle .over {
+  border-left: 4px solid currentColor;
+  padding-left: 12px;
+}
+.raceTitle .fps {
+  padding: 5px 9px;
+  background: var(--white);
+  color: #c6d2df;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.finish .arena {
+  align-items: stretch;
+}
+.arenaScreen {
+  overflow: hidden;
+}
+#race {
+  width: 100%;
+  height: clamp(375px, 52vh, 640px);
+  background: #0d1628;
+}
+.finish .transport {
+  padding: 16px 20px;
+  gap: 7px;
+}
+.transport .num {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-size: 14px;
+}
+.w3.finish .transport .solid {
+  border-radius: 12px;
+}
+.finish .speed {
+  font: 680 15px var(--mono);
+  min-width: 55px;
+  white-space: nowrap;
+}
+.finish .timeline {
+  position: relative;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+}
+.timeline input {
+  position: relative;
+  z-index: 2;
+}
+.timeline .ticks {
+  position: absolute;
+  inset: 0 8px;
+  background: repeating-linear-gradient(to right, #7b94af66 0 1px, transparent 1px 2.5%);
+  height: 9px;
+}
+.toggles button[aria-pressed='true'] {
+  background: var(--soft);
+  color: #ffbe62;
+  border-color: #ffbe6290;
+}
+.w3.finish .transport .note {
+  margin-top: 4px;
+}
+.verdict {
+  align-content: start;
+}
+.verdict .call {
+  display: grid;
+  gap: 7px;
+}
+.verdict .call b {
+  color: var(--sub);
+  font-size: 14px;
+}
+.voteRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.28fr;
+  gap: 8px;
+}
+.voteRow .vote {
+  border-color: #3f5065;
+  min-height: 51px;
+}
+.w3 .voteRow .v0,
+.w3 .voteRow .v1 {
+  font: 800 20px var(--mono);
+  background: #342d27;
+  color: #ffb45b;
+  border-color: #795637;
+}
+.w3 .voteRow .v1 {
+  background: #133743;
+  color: #52e0ee;
+  border-color: #265e6a;
+}
+.w3 .voteRow .v0[aria-pressed='true'] {
+  color: #152338;
+  background: #ffb45b;
+}
+.w3 .voteRow .v1[aria-pressed='true'] {
+  color: #152338;
+  background: #52e0ee;
+}
+.w3 .voteRow .v2[aria-pressed='true'] {
+  color: #152338;
+  background: #fff;
+}
+.coach {
+  font-size: 15px;
+  color: #dce7f5;
+  line-height: 1.7;
+  padding: 16px 17px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.coach b,
+.stamped {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.stamped {
+  font-size: 14px;
+}
+.proofFrames canvas,
+.raceBook canvas {
+  width: 100%;
+  height: 152px;
+}
+.proofFrames button {
+  padding: 0 0 8px;
+  display: grid;
+  justify-content: stretch;
+  overflow: hidden;
+}
+.proofFrames button span {
+  font: 600 12px var(--mono);
+}
+.hintSteps li {
+  margin-bottom: 14px;
+}
+.raceBook {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.raceBook article {
+  grid-template-rows: auto auto auto 1fr;
+}
+.raceBook canvas {
+  height: 230px;
+  border-radius: 10px;
+}
+.dropMovie {
+  display: grid !important;
+  justify-items: center;
+  align-content: center;
+  min-height: clamp(300px, 55vh, 540px) !important;
+  background: repeating-linear-gradient(130deg, #101b2e 0 12px, #121f32 12px 24px) !important;
+  border: 1px dashed #7894ae !important;
+}
+.dropMovie b {
+  font-size: 21px;
+  color: var(--accent);
+}
+.dropMovie span {
+  color: var(--sub);
+}
+#filmCanvas {
+  display: block;
+  justify-self: center;
+  max-width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+#thumbnails canvas {
+  width: 100%;
+  height: auto;
+}
+#thumbnails figcaption {
+  margin-top: 6px;
+}
+@media (max-width: 960px) {
+  .raceBook {
+    grid-template-columns: 1fr 1fr;
+  }
+  #race {
+    height: clamp(316px, 42vh, 550px);
+  }
+  .verdict .call {
+    grid-template-columns: 105px 1fr;
+    align-items: center;
+  }
+  .proofFrames canvas {
+    height: 210px;
+  }
+  .w3 .verdict {
+    gap: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .finish .titleRow > .seg {
+    width: 100%;
+  }
+  .finish .titleRow > .seg button {
+    flex: auto;
+  }
+  .finish .titleRow {
+    gap: 5px;
+  }
+  .finish .raceTitle {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .finish .raceTitle button {
+    font-size: 18px;
+    gap: 8px;
+    padding-block: 0;
+    min-height: 34px;
+  }
+  #race {
+    height: clamp(240px, 36svh, 340px);
+  }
+  .finish .transport {
+    gap: 5px;
+    padding: 12px;
+  }
+  .w3.finish .transport .square {
+    min-width: 38px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .finish .transport .num {
+    font-size: 12px;
+  }
+  .finish .transport .row,
+  .finish .transport .between {
+    gap: 6px;
+  }
+  .finish .transport .note {
+    font-size: 12px;
+  }
+  .finish .speed {
+    padding: 3px 7px;
+    min-width: 35px;
+    min-height: 38px;
+  }
+  .finish .toggles button {
+    font-size: 13px;
+    padding: 8px 9px;
+  }
+  .verdict .call {
+    grid-template-columns: 64px 1fr;
+  }
+  .voteRow .vote {
+    padding: 8px 7px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .voteRow {
+    gap: 6px;
+  }
+  .proofFrames canvas {
+    height: 158px;
+  }
+  .raceBook {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 370px) {
+  .finish .toggles button span + svg,
+  .finish .toggles button.solid svg,
+  .finish .toggles button[data-act='isolate'] svg {
+    display: none;
+  }
+  .finish .transport .num {
+    font-size: 10px;
+  }
+  .w3.finish .transport .square {
+    min-width: 34px;
+  }
+  .w3.finish .seg button {
+    padding: 8px 4px;
+  }
+  .w3.finish .seg svg {
+    display: none;
+  }
+}
