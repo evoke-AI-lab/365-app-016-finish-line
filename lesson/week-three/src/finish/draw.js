@@ -1,10 +1,10 @@
-import { pose, contact, first, sourceTime, limit } from './model.js'
+import { pose, contact, stripFrames } from './model.js'
 import { box, dot, line, shape, text, mono, surface, rand, label, lerp } from '../shared/art.js'
-import { tx, clamp } from '../shared/ui.js'
-export const palette = ['#ffae47', '#48e1ea']
+import { tx } from '../shared/ui.js'
+export const palette = ['#ffae47', '#48e1ea', '#ff82ab', '#b5f556']
 const ink = '#141f35',
-  skin = ['#a65439', '#cb7850'],
-  light = ['#d98150', '#efab78']
+  skin = ['#a65439', '#cb7850', '#854634', '#ad613f'],
+  light = ['#d98150', '#efab78', '#be7551', '#eca678']
 const path = (c, d, fill, stroke = '', w = 1) => {
   const p = new Path2D(d)
   if (fill) {
@@ -130,7 +130,7 @@ function face(c, p, i) {
   c.save()
   c.translate(...p.head)
   c.rotate(p.lean * 0.42)
-  if (i) {
+  if (i % 2) {
     path(c, 'M-9 -9 C-23 -20 -24 -4 -38 -9 C-27 2 -22 -4 -17 -1 Q-20 -7 -9 -2 Z', '#1a2031')
     dot(c, -10, -7, 2.7, palette[i])
   }
@@ -138,7 +138,7 @@ function face(c, p, i) {
   path(c, 'M-10 3 L-4 4 Q1 10 8 11 L3 13 L-8 8 Z', skin[i])
   path(
     c,
-    i
+    i % 2
       ? 'M-9 8 Q-16 2 -12 -9 Q-9 -17 2 -14 Q9 -13 10 -7 Q1 -10 -2 -1 L-7 4 Z'
       : 'M-11 5 L-15 0 L-11 -1 L-15 -9 L-10 -8 L-12 -14 L-5 -11 L-2 -17 L2 -13 L9 -15 L13 -9 Q8 -5 -1 -6 L-6 4 Z',
     '#172235',
@@ -174,7 +174,7 @@ function face(c, p, i) {
     '#42516a',
     1.2,
   )
-  if (!i)
+  if (!(i % 2))
     line(
       c,
       [
@@ -187,8 +187,7 @@ function face(c, p, i) {
     )
   c.restore()
 }
-function runner(c, r, k, i, mask) {
-  const p = pose(r, k, i)
+export function runner(c, r, k, i, mask, p = pose(r, k, i)) {
   c.save()
   c.globalAlpha = mask ? 0.155 : 1
   limbs(c, p, i, true)
@@ -199,19 +198,19 @@ function runner(c, r, k, i, mask) {
   c.globalAlpha = 1
   c.save()
   const uni = c.createLinearGradient(p.hip[0] - 10, 0, p.shoulder[0] + 15, 0)
-  uni.addColorStop(0, i ? '#067998' : '#cd481a')
+  uni.addColorStop(0, ['#cd481a','#067998','#a7215a','#51800e'][i])
   uni.addColorStop(0.7, palette[i])
-  uni.addColorStop(1, i ? '#b9ffff' : '#ffe393')
+  uni.addColorStop(1, ['#ffe393','#b9ffff','#ffdbeb','#eaffb1'][i])
   shape(c, p.torso, uni, mask ? '#fff' : '#fff6', mask ? 1.35 : 0.55)
   c.clip()
   c.translate(...p.hip)
   c.rotate(p.lean)
-  path(c, 'M-15 -35 Q-5 -29 -4 -10 L12 1 L-17 1Z', i ? '#007996' : '#ed5e26')
+  path(c, 'M-15 -35 Q-5 -29 -4 -10 L12 1 L-17 1Z', ['#ed5e26','#007996','#ca3267','#749a0d'][i])
   path(c, 'M-17 -29 L6 -16 L-18 -20Z', '#fff9')
   path(c, 'M-15 -10 L8 -3 L-14 -5 Z', '#162c484d')
   path(c, 'M-5 -57 Q8 -44 13 -49 L7 -56Z', ink)
   box(c, 2, -36, 13, 13, 1, '#faf9eb')
-  text(c, i ? '02' : '01', 8.5, -29, 8, ink, 850, 'center', 12, mono)
+  text(c, String(i + 1).padStart(2,'0'), 8.5, -29, 8, ink, 850, 'center', 12, mono)
   c.restore()
   c.globalAlpha = mask ? 0.13 : 1
   arms(c, p, i, false)
@@ -331,6 +330,34 @@ function background(w, h, i) {
   sceneCache.set(key, img)
   return img
 }
+// Four times the displayed scale, using the same vest polygon and finish
+// plane. A close call can otherwise be smaller than the marker's outline.
+function edgeLens(c, w, h, scale, p, tipY, i) {
+  const radius = Math.min(61, h * .235, w * .104)
+  const gain = scale * 4
+  if (radius < 22 || Math.abs(p.lead * gain) > radius - 6) return
+  const cx = w - radius - 15, cy = h - radius - 13
+  c.save()
+  c.translate(cx, cy)
+  dot(c, 0, 0, radius + 3, '#081529', '#d7e7fb', 1.4)
+  dot(c, 0, 0, radius, '#172b42')
+  c.clip()
+  c.fillStyle = '#2b4561'
+  c.fillRect(0, -radius, radius, radius * 2)
+  c.save()
+  c.scale(gain, gain)
+  c.translate(0, -tipY)
+  shape(c, p.torso, palette[i], '#0d1a2b', .9 / gain)
+  c.restore()
+  line(c, [[0, -radius], [0, radius]], '#0c182bc4', 3.2)
+  line(c, [[0, -radius], [0, radius]], '#fff', 1.6)
+  const front = p.lead * gain
+  line(c, [[front, -10], [front, 10]], '#101c31', 1.2, [2, 2])
+  dot(c, front, 0, 2.4, palette[i], '#0f1e31', 1)
+  c.restore()
+  box(c, cx - 17, cy + radius - 14, 34, 21, 7, '#0c192e', '#d7e7fb', 1)
+  text(c, '4×', cx, cy + radius - 3, 14, '#fff', 750, 'center')
+}
 export function viewLane(
   c,
   w,
@@ -413,8 +440,8 @@ export function viewLane(
     )
     if (mask) {
       const tx = x + scale * p.lead
-      const yTop =
-        y + scale * Math.min(...p.torso.filter((v) => Math.abs(v[0] - p.lead) < 1e-6).map((v) => v[1]))
+      const tipY = Math.min(...p.torso.filter(v => Math.abs(v[0] - p.lead) < 1e-6).map(v => v[1]))
+      const yTop = y + scale * tipY
       line(
         c,
         [
@@ -425,6 +452,7 @@ export function viewLane(
         1.4,
       )
       dot(c, tx, yTop, 4, palette[i], ink, 1.4)
+      if (zoom && (!proof || w > 430)) edgeLens(c, w, h, scale, p, tipY, i)
     }
   } else
     line(
@@ -437,7 +465,7 @@ export function viewLane(
       1.5,
       [5, 7],
     )
-  const tiny = w < 460
+  const tiny = w < 460 || h < 130
   const start = tiny ? 10 : 18
   box(c, start, start, tiny ? 31 : 40, tiny ? 31 : 40, 9, palette[i])
   text(
@@ -452,9 +480,9 @@ export function viewLane(
     42,
     mono,
   )
-  if (!tiny && !proof) {
-    text(c, i ? '02' : '01', w - 22, h - 34, 42, '#ffffff58', 840, 'right', 90, mono)
-    text(c, 'LANE', w - 23, h - 68, 10, '#fff9', 710, 'right', 80, mono)
+  if (!tiny && !proof && !mask) {
+    text(c, String(i + 1).padStart(2,'0'), w - 22, h - 34, 42, '#ffffff58', 840, 'right', 90, mono)
+    text(c, tx('lane'), w - 23, h - 68, 14, '#fff9', 710, 'right', 80, mono)
   }
   if (!proof && mask && !oblique) {
     const yes = contact(r, k)[i]
@@ -465,7 +493,7 @@ export function viewLane(
       start + 15,
       '#0f213ce8',
       yes ? palette[i] : '#fff',
-      tiny ? 10 : 13,
+      14,
       'right',
     )
   }
@@ -482,21 +510,25 @@ export function display(c, w, h, r, k, options) {
   }
 }
 export function strip(c, w, h, r, k) {
-  const begin = Math.max(0, k - 5),
-    end = Math.min(limit(r), begin + 10)
-  const start = Math.max(0, end - 10)
-  const cw = w / (end - start + 1),
+  const samples = stripFrames(r, k, w)
+  const cw = w / samples.length,
     hy = (h - 34) / 2
-  for (let j = start; j <= end; j++) {
-    const x = (j - start) * cw
+  for (const [idx, j] of samples.entries()) {
+    const x = idx * cw
     for (const lane of [0, 1]) {
       c.save()
       const y = lane * hy
       c.beginPath()
       c.rect(x + 1, y + 1, cw - 2, hy - 2)
       c.clip()
-      c.fillStyle = j === k ? '#344257' : '#172940'
+      c.fillStyle = j === k ? '#344257' : lane ? '#112c43' : '#1d2b42'
       c.fillRect(x, y, cw, hy)
+      c.fillStyle = lane ? '#11628e' : '#a14936'
+      c.fillRect(x, y + hy * .89, cw, hy * .11)
+      for (const ratio of [.22, .45, .68, .91]) {
+        c.fillStyle = '#daeefe29'
+        c.fillRect(x, y + hy * ratio, cw, 1)
+      }
       c.translate(x + cw / 2, y + hy * 0.94)
       const q = hy / 200
       c.scale(q, q)
@@ -505,19 +537,22 @@ export function strip(c, w, h, r, k) {
       runner(c, r, j, lane, false)
       c.restore()
     }
-    if (j === k) box(c, x + 1, 1, cw - 2, hy * 2, 3, '', '#fff', 2)
+    if (j === k) {
+      box(c, x + 1, 1, cw - 2, hy * 2 - 2, 3, '', '#fff', 2)
+      box(c, x + 1, hy * 2 + 1, cw - 2, 31, 4, '#fff')
+    }
     text(
       c,
       String(j).padStart(2, '0'),
       x + cw / 2,
       h - 16,
-      w < 500 ? 10 : 14,
-      j === k ? '#fff' : '#b0bac9',
+      14,
+      j === k ? '#0d1c32' : '#b0bac9',
       700,
       'center',
       cw - 2,
       mono,
     )
   }
-  for (const i of [0, 1]) label(c, i ? 'B' : 'A', 10, i * hy + 24, palette[i], ink, 14, 'left')
+  for (const i of [0, 1]) label(c, i ? 'B' : 'A', 6, i * hy + 20, palette[i], ink, 14, 'left', 7)
 }

@@ -3,12 +3,8 @@
 export type Locale = 'zh-HK' | 'en'
 
 const zhHK = {
+  loading: '正在準備課堂材料…', loadFailed: '未能載入課堂材料，請檢查連線。', retry: '重新載入', needsJs: '請啟用 JavaScript 再試。',
   back: '返回 {brand}',
-  loading: '正在準備課堂材料…',
-  needsJs: '請啟用 JavaScript，再重新載入。',
-  loadFailed: '課堂材料未能載入。請檢查連線或重新由入口網站開啟。',
-  retry: '重新載入',
-  starter: '這是開發範本。請先完成實際活動及測試，再加入課堂目錄。',
   credit: 'AI 額度 剩 {percent}%',
   source: '在 GitHub 查看原始碼',
   newTab: '（在新分頁開啟）',
@@ -16,15 +12,19 @@ const zhHK = {
   send: '傳送',
   stop: '停止',
   answer: '回應',
-  creditExhausted: '免費額度已用完',
+  aiCheck: 'AI 可能會出錯，使用前請先核對。',
+  noCredit: '你現在沒有可用的 AI 額度',
+  creditPage: '查看你的額度和原因',
   copyApp: '你可以在 GitHub 複製這個 App，用自己的 AI 服務（網址、金鑰和模型）執行。',
   aiPaused: 'AI 暫時停用',
-  aiPausedWhy: '本網站這個月的免費 AI 預算已經用完，下個月會恢復。',
+  aiPausedWhy: '本網站這個月的 AI 預算已經用完，下個月會恢復。',
+  aiOff: '這裏尚未開通 AI。',
+  answerUnusable: 'AI 的回應不完整或不合用，請再試一次。',
   rateLimited: '太頻密，請稍後再試',
   usageUnavailable: '用量服務暫時未能使用，請稍後再試。',
   accountInactive: '這個帳戶已停用。',
   reload: '登入已過期，請重新載入頁面。',
-  invalidPrompt: '請輸入 1 至 4000 字。',
+  checkInput: '請檢查你輸入的內容：可能沒有填寫，或者太長。',
   error: '出現問題，請再試一次。',
   openFrom: '請由 {brand} 進入',
   openLink: '前往 {brand} 打開這個 App',
@@ -34,12 +34,8 @@ const zhHK = {
 export type Key = keyof typeof zhHK
 
 const en: Record<Key, string> = {
+  loading: 'Preparing the activity…', loadFailed: 'Check the connection and try again.', retry: 'Reload', needsJs: 'Enable JavaScript and try again.',
   back: 'Back to {brand}',
-  loading: 'Preparing the activity…',
-  needsJs: 'Enable JavaScript and reload the page.',
-  loadFailed: 'Could not load the activity. Check the connection or reopen it from the portal.',
-  retry: 'Reload',
-  starter: 'Development starter. Complete and test the activity before adding it to a class catalogue.',
   credit: 'AI credit {percent}% left',
   source: 'View the source on GitHub',
   newTab: ' (opens in a new tab)',
@@ -47,15 +43,19 @@ const en: Record<Key, string> = {
   send: 'Send',
   stop: 'Stop',
   answer: 'Answer',
-  creditExhausted: 'Your free AI credit is used up',
+  aiCheck: 'AI can be wrong. Check the answer before you use it.',
+  noCredit: 'You have no AI credit to use at the moment',
+  creditPage: 'See your credit, and why',
   copyApp: 'You can copy this app from GitHub and run it with your own AI service (its address, key and model).',
   aiPaused: 'AI is paused for now',
-  aiPausedWhy: 'This site\'s free AI budget for this month is used up; it comes back next month.',
+  aiPausedWhy: 'This site\'s AI budget for this month is used up; it comes back next month.',
+  aiOff: 'AI is not switched on here yet.',
+  answerUnusable: 'The AI\'s answer was incomplete or could not be used. Please try again.',
   rateLimited: 'Too many requests. Please try again shortly.',
   usageUnavailable: 'The usage service is not available at the moment. Please try again shortly.',
   accountInactive: 'This account is not active.',
   reload: 'Your session has expired. Please reload the page.',
-  invalidPrompt: 'Please type between 1 and 4000 characters.',
+  checkInput: 'Please check what you entered: something is missing or too long.',
   error: 'Something went wrong. Please try again.',
   openFrom: 'Please open this app from {brand}',
   openLink: 'Open this app from {brand}',
@@ -78,589 +78,77 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
   return messages[locale][key].replace(/\{(\w+)\}/g, (m, name: string) => values[name] ?? m)
 }
 
-// Classroom interface. Question data is in the activity folder.
-export const classroomTexts: Record<string,Record<Locale,string>> = {
-  "k66e559ab12b0": {
-    "zh-HK": "關閉",
-    "en": "Close"
-  },
-  "kdbf2f1a0fb32": {
-    "zh-HK": "已建立工作檔，可在本作品重新開啟。",
-    "en": "Open the saved file here to resume."
-  },
-  "k5902114c52bf": {
-    "zh-HK": "載入工作檔",
-    "en": "Open project"
-  },
-  "k636f4f38bd61": {
-    "zh-HK": "載入後會取代目前的進度。如要保留，請先下載原有工作檔。",
-    "en": "Opening this file replaces this session. Save your current work first if you want to keep it."
-  },
-  "k97dd8d6de73f": {
-    "zh-HK": "先儲存",
-    "en": "Save first"
-  },
-  "k1800e4dbf3b7": {
-    "zh-HK": "取消",
-    "en": "Cancel"
-  },
-  "k454e67ce328c": {
-    "zh-HK": "載入",
-    "en": "Open"
-  },
-  "k4caa36f5d05c": {
-    "zh-HK": "已載入工作檔。",
-    "en": "Project opened."
-  },
-  "kdf10c5d6c7b4": {
-    "zh-HK": "這份檔案不適用。請選擇本作品匯出的工作檔。",
-    "en": "Choose a valid file previously saved from this activity."
-  },
-  "kc65c933569a5": {
-    "zh-HK": "作品與顯示",
-    "en": "Work and display"
-  },
-  "k559de1991d13": {
-    "zh-HK": "匯出圖卡",
-    "en": "Export a card"
-  },
-  "k89fa1b6c7de2": {
-    "zh-HK": "下載工作檔",
-    "en": "Save project"
-  },
-  "kade0b2af36a6": {
-    "zh-HK": "開啟工作檔",
-    "en": "Open project"
-  },
-  "k9901af49ec96": {
-    "zh-HK": "教師手記與資料來源",
-    "en": "Teaching notes and sources"
-  },
-  "k8ab674115cc3": {
-    "zh-HK": "退出全螢幕",
-    "en": "Exit full screen"
-  },
-  "kf46fc0c3957d": {
-    "zh-HK": "全螢幕",
-    "en": "Full screen"
-  },
-  "kf5acf9a9eed1": {
-    "zh-HK": "重新開始",
-    "en": "Start over"
-  },
-  "ka09f973fdea4": {
-    "zh-HK": "活動內容只在這一頁處理。離開前請另存工作檔，在共用裝置上使用後請關閉分頁。",
-    "en": "All activity data stays on this page. Save before leaving. Close the tab on a shared device."
-  },
-  "k8f3710caaef7": {
-    "zh-HK": "教師手記",
-    "en": "Teaching notes"
-  },
-  "k1017c63cd0b2": {
-    "zh-HK": "資料來源",
-    "en": "References"
-  },
-  "kfede16efe167": {
-    "zh-HK": "作品圖卡",
-    "en": "Your card"
-  },
-  "k46f9544fda95": {
-    "zh-HK": "下載圖卡",
-    "en": "Save PNG"
-  },
-  "k62ad7f590e2b": {
-    "zh-HK": "列印",
-    "en": "Print"
-  },
-  "k52e42641d4e4": {
-    "zh-HK": "分享",
-    "en": "Share"
-  },
-  "k1ab23415058a": {
-    "zh-HK": "工作檔",
-    "en": "Project"
-  },
-  "kf380772ecfb4": {
-    "zh-HK": "分享前請核對畫面及文字，避免包含個人資料。",
-    "en": "Check the picture and text for personal details before sharing."
-  },
-  "kab10523f10ed": {
-    "zh-HK": "可先下載，再傳送圖卡。",
-    "en": "Download the card to share it."
-  },
-  "kfd22e67bd4fb": {
-    "zh-HK": "暫時未能匯出，請再試一次。",
-    "en": "Could not export. Please try again."
-  },
-  "kef8921a9b938": {
-    "zh-HK": "教師手記",
-    "en": "Notes"
-  },
-  "kabe77e262114": {
-    "zh-HK": "活動",
-    "en": "Activities"
-  },
-  "k003afa5c8d12": {
-    "zh-HK": "匯出",
-    "en": "Export"
-  },
-  "kdc927c5c41c8": {
-    "zh-HK": "更多選項",
-    "en": "More"
-  },
-  "k8955ba2df942": {
-    "zh-HK": "此裝置未能切換全螢幕。",
-    "en": "Full screen is unavailable."
-  },
-  "ke9a6c94317f8": {
-    "zh-HK": "重新開始？",
-    "en": "Start over?"
-  },
-  "kfe2b2612ed6d": {
-    "zh-HK": "這次活動的紀錄將會清除。",
-    "en": "This clears the current activity."
-  },
-  "k832848281683": {
-    "zh-HK": "軀幹已到",
-    "en": "Crossed"
-  },
-  "k2ff5a13f5b26": {
-    "zh-HK": "尚未到達",
-    "en": "Before"
-  },
-  "ka3204b56e92a": {
-    "zh-HK": "自備側面片段",
-    "en": "Your side-on video"
-  },
-  "k0ca3fece9c69": {
-    "zh-HK": "移除影片",
-    "en": "Remove video"
-  },
-  "kd309291d5487": {
-    "zh-HK": "按畫面標記軀幹",
-    "en": "Tap to mark torso"
-  },
-  "k13f0da45c27a": {
-    "zh-HK": "向前一步",
-    "en": "Previous step"
-  },
-  "k06ef902f069c": {
-    "zh-HK": "播放或暫停",
-    "en": "Play or pause"
-  },
-  "k4f0dd4327b6d": {
-    "zh-HK": "向後一步",
-    "en": "Next step"
-  },
-  "k4cf4a4daebb4": {
-    "zh-HK": "影片時間",
-    "en": "Video position"
-  },
-  "k5b7b76e3d0be": {
-    "zh-HK": "按軀幹前緣作記號，可標兩點。短按左右箭咀約移動一格，實際解碼可能不同。",
-    "en": "Mark up to two torso edges. A step is an approximate seek. The actual frame depends on the video decoder."
-  },
-  "k1ecbcaf79ece": {
-    "zh-HK": "選擇本機短片",
-    "en": "Choose a local clip"
-  },
-  "keca4a9e55b62": {
-    "zh-HK": "請使用獲准在課堂展示的片段",
-    "en": "Use a clip you have permission to show."
-  },
-  "k5ff684bb2184": {
-    "zh-HK": "畫出終點前沿",
-    "en": "Align the near edge"
-  },
-  "k4c19b1ba6367": {
-    "zh-HK": "選擇由側面拍攝的短片，先對齊跑手首先接觸的白線邊緣。鏡頭若有移動，請重新校準。",
-    "en": "Use a side view. Align the first edge reached by the runners and realign if the camera moves."
-  },
-  "ke521c85fbf07": {
-    "zh-HK": "參考線位置",
-    "en": "Reference line"
-  },
-  "kc61e691b15ea": {
-    "zh-HK": "估計每秒格數",
-    "en": "Estimated frame rate"
-  },
-  "kda34664dc7d2": {
-    "zh-HK": "保留這一格",
-    "en": "Pin still"
-  },
-  "k52ae8d8e7d94": {
-    "zh-HK": "清除標記",
-    "en": "Clear dots"
-  },
-  "kb6165cd24230": {
-    "zh-HK": "影片只在此分頁播放，不會加入工作檔。匯出的比較圖會包括所選畫面，請先取得同意。普通影片只供學習。",
-    "en": "The clip remains in this tab and stays out of the project file. Get consent before exporting selected stills. Classroom use only."
-  },
-  "k26ee7eaaf38e": {
-    "zh-HK": "請選用少於 300 MB 的短片。",
-    "en": "Choose a video below 300 MB."
-  },
-  "k12269bfd1595": {
-    "zh-HK": "瀏覽器未能讀取此短片。請選擇支援的格式。",
-    "en": "Choose a clip supported by this browser."
-  },
-  "k6e5acba9e504": {
-    "zh-HK": "請使用相容的短片。",
-    "en": "Try a compatible video."
-  },
-  "kfa4821c569ff": {
-    "zh-HK": "請保留兩個不同時刻的畫面。",
-    "en": "Pin two different moments."
-  },
-  "k5529c5f1d78a": {
-    "zh-HK": "兩個時刻，能否分出先後？",
-    "en": "Is there enough evidence?"
-  },
-  "k345360fbe68f": {
-    "zh-HK": "本機截圖 · 時間為瀏覽器讀數",
-    "en": "Local stills · browser playhead times"
-  },
-  "k7b86fcc2abdf": {
-    "zh-HK": "觀察",
-    "en": "Observe"
-  },
-  "kc4b446f7ad24": {
-    "zh-HK": "哪個軀幹先到達終點線前沿的垂直面？",
-    "en": "Which torso reached the plane of the near edge first?"
-  },
-  "k2341af72c8ad": {
-    "zh-HK": "限制",
-    "en": "Limits"
-  },
-  "kc964c8adf39e": {
-    "zh-HK": "鏡頭角度、取樣間隔及模糊程度會否影響判讀？",
-    "en": "Could perspective, frame interval or blur affect the decision?"
-  },
-  "k34075f3c15b7": {
-    "zh-HK": "課堂觀察，不作正式裁決。",
-    "en": "Classroom study only."
-  },
-  "k4fc929cff730": {
-    "zh-HK": "證據不足",
-    "en": "Unclear"
-  },
-  "k4c90666bee58": {
-    "zh-HK": "最後一步",
-    "en": "Final stride"
-  },
-  "k81ab82b3f99b": {
-    "zh-HK": "壓線動作",
-    "en": "The lean"
-  },
-  "kc94331067883": {
-    "zh-HK": "十二格的限制",
-    "en": "Twelve frames"
-  },
-  "kccc315dbfd23": {
-    "zh-HK": "另一個角度",
-    "en": "Another angle"
-  },
-  "ke7dc06c89f09": {
-    "zh-HK": "百分之一秒",
-    "en": "Hundredths"
-  },
-  "k616ea566ad14": {
-    "zh-HK": "攝影隊的難題",
-    "en": "The replay"
-  },
-  "k4a811ac4731e": {
-    "zh-HK": "斜角鏡頭受視差影響，請換到正側面核對。",
-    "en": "Oblique footage has parallax. Check the side view."
-  },
-  "kd00587e9d1dc": {
-    "zh-HK": "兩人的軀幹仍未觸及前沿。向後推進一格，再找證據。",
-    "en": "Neither torso has reached the plane yet. Step forward."
-  },
-  "k7b86fd925ade": {
-    "zh-HK": "上一格已經有人到達，請往前倒一格再核對。",
-    "en": "Someone already reached the plane in the previous sample. Step back."
-  },
-  "ke53eaa8af2ea": {
-    "zh-HK": "先看上一格，再看本格。這一次只有一人到達，還是兩人都到達？",
-    "en": "Compare these two samples. Did one runner reach the plane or both?"
-  },
-  "k5c5e74aeb7eb": {
-    "zh-HK": "兩格已能支持你的判讀。",
-    "en": "The two frames support this decision."
-  },
-  "k69a095a318c3": {
-    "zh-HK": "在較早一格，兩人都未到達。下一格兩人的軀幹都已到達。這段紀錄不能確定先後，也不能證明是平手。",
-    "en": "Both torsos reach the plane between the same two samples. This does not establish who was first or prove a tie."
-  },
-  "k891b76819420": {
-    "zh-HK": " 的軀幹到達前沿的垂直面。鞋尖、頭部和手臂不計。",
-    "en": " has reached the near plane with their torso. Ignore feet, head and arms."
-  },
-  "kf948895fea73": {
-    "zh-HK": "正側面",
-    "en": "Side"
-  },
-  "k6c556e4114c3": {
-    "zh-HK": "斜角",
-    "en": "Angle"
-  },
-  "kcc45221985b6": {
-    "zh-HK": "窄帶回看",
-    "en": "Strip"
-  },
-  "kbf90eb245a3f": {
-    "zh-HK": "兩線同步短跑模型，可按左右鍵逐格查看",
-    "en": "Two synchronised lanes. Use left and right arrows."
-  },
-  "k6ce3fbd80415": {
-    "zh-HK": "重播慢鏡",
-    "en": "Replay in slow motion"
-  },
-  "ke12e79ff4277": {
-    "zh-HK": "上一格",
-    "en": "Previous frame"
-  },
-  "k7432985194a0": {
-    "zh-HK": "下一格",
-    "en": "Next frame"
-  },
-  "k85f6fd4aed5b": {
-    "zh-HK": "畫格",
-    "en": "Frame"
-  },
-  "kbe6d50fa6926": {
-    "zh-HK": "顯示全身",
-    "en": "Full body"
-  },
-  "k5378c2b52a5d": {
-    "zh-HK": "只看軀幹",
-    "en": "Torso only"
-  },
-  "kaa1d3a28f5f6": {
-    "zh-HK": "放大軀幹",
-    "en": "Enlarge torso"
-  },
-  "k616f1b071fde": {
-    "zh-HK": "保留前後兩格",
-    "en": "Pin frame pair"
-  },
-  "k7600ef393ddc": {
-    "zh-HK": "斜拍時虛線只供對照，不能代表不同跑道的終點平面。",
-    "en": "The dashed guide cannot represent the finish in both lanes."
-  },
-  "kc6f1b33288f0": {
-    "zh-HK": "每欄是同一位置在一個取樣時刻的窄條影像，按時間排列。沒有補格。",
-    "en": "Each column is a narrow vertical strip from one recorded frame. No interpolated frames."
-  },
-  "kdbe8459a6c41": {
-    "zh-HK": "白線左邊是終點前沿。兩條片段時間同步，均為教學模型。",
-    "en": "The left edge of the white stripe is the finish. Both lanes share the same clock. Simulated race."
-  },
-  "k1de9b8c15d53": {
-    "zh-HK": "判讀席",
-    "en": "Judging desk"
-  },
-  "k9a488ec687d7": {
-    "zh-HK": "場已核對",
-    "en": "verified"
-  },
-  "k3c972114f1a1": {
-    "zh-HK": "誰先衝線？",
-    "en": "Who finished first?"
-  },
-  "k7846da0697b6": {
-    "zh-HK": "先憑第一眼投票，再找出第一個軀幹到達的一格。",
-    "en": "Vote at first sight, then find the first frame in which a torso reaches the line."
-  },
-  "k3b725e32e461": {
-    "zh-HK": "同學一",
-    "en": "Partner 1"
-  },
-  "k764738e5230b": {
-    "zh-HK": "同學二",
-    "en": "Partner 2"
-  },
-  "k7b3ed5276e19": {
-    "zh-HK": "把握判讀準則",
-    "en": "The deciding edge"
-  },
-  "k174e356236fc": {
-    "zh-HK": "判斷軀幹最先觸及終點線前沿垂直面的一刻。頭、頸、手臂、腿、手和腳都不計。",
-    "en": "Judge the first part of the torso to reach the vertical plane of the near edge. Exclude the head, neck and limbs."
-  },
-  "kc4e907d59ba3": {
-    "zh-HK": "查看操作提示",
-    "en": "How to investigate"
-  },
-  "k9e8b1077f43e": {
-    "zh-HK": "返回正側面",
-    "en": "Return to side view"
-  },
-  "k8bb42f58d426": {
-    "zh-HK": "第 ",
-    "en": "Frame "
-  },
-  "kefafaca0d4f0": {
-    "zh-HK": " 格",
-    "en": ""
-  },
-  "k8831cf3bf4ae": {
-    "zh-HK": "只按這兩格，可以作出哪個判斷？",
-    "en": "What conclusion do just these two frames support?"
-  },
-  "k55f5dc13e350": {
-    "zh-HK": "重選",
-    "en": "Retry"
-  },
-  "ka5a51f77de03": {
-    "zh-HK": "下一場",
-    "en": "Next heat"
-  },
-  "kb1c320ff712c": {
-    "zh-HK": "核對判讀",
-    "en": "Verify"
-  },
-  "kcdbd3ec7a5dc": {
-    "zh-HK": "紀錄已收錄在判讀冊",
-    "en": "Saved to decisions"
-  },
-  "k5074e35ed9f7": {
-    "zh-HK": "從第一印象到判讀",
-    "en": "First impressions and evidence"
-  },
-  "kf3360ad9dfb9": {
-    "zh-HK": "返回跑道",
-    "en": "Track"
-  },
-  "kd4f7abb49485": {
-    "zh-HK": "兩人預測",
-    "en": "Votes"
-  },
-  "k25110eff202c": {
-    "zh-HK": "尚未核對",
-    "en": "Unverified"
-  },
-  "k24f34bccba12": {
-    "zh-HK": "重看證據",
-    "en": "Review"
-  },
-  "k2780c89048ac": {
-    "zh-HK": "挑戰這一場",
-    "en": "Investigate"
-  },
-  "kd72ddc170019": {
-    "zh-HK": "選擇場次",
-    "en": "Choose a heat"
-  },
-  "k49b50a5415d3": {
-    "zh-HK": "怎樣找出第一格？",
-    "en": "Find the decisive sample"
-  },
-  "k6666ad97ddf5": {
-    "zh-HK": "先看正側面，按「只看軀幹」。",
-    "en": "Use Side and Torso only."
-  },
-  "k04afaf989c15": {
-    "zh-HK": "用箭咀逐格查看。找出至少一個軀幹剛到達，而上一格兩人都未到達的畫面。",
-    "en": "Step to a sample with at least one torso at the plane, immediately after a sample with neither."
-  },
-  "k97b11ff3dd77": {
-    "zh-HK": "保留這兩格。若兩人都在同一個間隔內到達，這段錄像不能證明先後。",
-    "en": "Pin this pair. If both arrive in one interval, the recording cannot separate them."
-  },
-  "k8912327bcc1d": {
-    "zh-HK": "判讀紀錄",
-    "en": "Decision"
-  },
-  "k543a2ca1ebce": {
-    "zh-HK": "觀察草稿",
-    "en": "Observation"
-  },
-  "k6bd3a604a6b9": {
-    "zh-HK": "正側面　前後兩格",
-    "en": "Side view · consecutive frames"
-  },
-  "k8e922807e567": {
-    "zh-HK": "同學預測",
-    "en": "First votes"
-  },
-  "k6d0b4e30c494": {
-    "zh-HK": "判讀",
-    "en": "Decision"
-  },
-  "k9726bbb4af14": {
-    "zh-HK": "已核對",
-    "en": "Verified"
-  },
-  "k9c7c53f8780b": {
-    "zh-HK": "待核對",
-    "en": "Open"
-  },
-  "k3e84fc834fd3": {
-    "zh-HK": "依據",
-    "en": "Evidence"
-  },
-  "k7f512e0818fc": {
-    "zh-HK": "哪一格首次出現軀幹到達白線前沿？能否從這兩格確定先後？",
-    "en": "Which sampled frame first shows a torso at the near edge? Can this pair separate the runners?"
-  },
-  "k15b68ea9f80e": {
-    "zh-HK": "以軀幹到達終點線前沿的垂直面為準。頭、頸及四肢不計。",
-    "en": "Use the torso at the vertical plane over the near edge. Ignore head, neck and limbs."
-  },
-  "k96849eef2d50": {
-    "zh-HK": "原創教學模型，只供課堂研習。",
-    "en": "Original teaching model for discussion."
-  },
-  "k78a957710df4": {
-    "zh-HK": "兩人一組，一人先看鞋尖，一人只看軀幹。把不同的第一印象變成可核對的判讀。",
-    "en": "In pairs, attend to the feet or the torso first. Test your initial impressions against consecutive frames."
-  },
-  "kece8b5a0eb9b": {
-    "zh-HK": "第一眼",
-    "en": "First impressions"
-  },
-  "k7c2e49dcd359": {
-    "zh-HK": "不加提示重播，再各自投票。斜拍中的虛線與跑道是否對齊？",
-    "en": "Replay once before voting. Is the dashed guide aligned with each lane?"
-  },
-  "k4c220f7977ff": {
-    "zh-HK": "核對",
-    "en": "Inspect"
-  },
-  "k66e07e821164": {
-    "zh-HK": "回到正側面，逐格找出第一個軀幹到達的時刻。保留前後兩格，再選擇判斷。",
-    "en": "Return to the side view. Find the first sample of torso contact. Pin it with its predecessor and judge."
-  },
-  "kbbe00ecb2cdd": {
-    "zh-HK": "反例",
-    "en": "Counterexample"
-  },
-  "k482fb6cc0085": {
-    "zh-HK": "換到第三場，看看低幀率失去了甚麼資料。窄帶回看只排列各取樣時刻的終點附近影像，沒有增添時間精度。",
-    "en": "Try heat three. How does low sampling limit the evidence? The strip view uses only the recorded samples."
-  },
-  "k50c6a6133aba": {
-    "zh-HK": "跑手及場地為教學模型。軀幹以運動衣範圍示意。片段時間是相對時間。正式判決由合資格裁判及比賽設備處理。",
-    "en": "Illustrated runners and tracks. The vest represents the torso, and the time is relative. Official decisions require authorised judging and timing equipment."
-  },
-  "k760d3d7ac4d4": {
-    "zh-HK": "終點重播",
-    "en": "Replay"
-  },
-  "k031f20e1209b": {
-    "zh-HK": "判讀冊",
-    "en": "Decisions"
-  },
-  "kb63e32a13bd8": {
-    "zh-HK": "自備影片",
-    "en": "Your clip"
-  }
-}
-
 // The two languages of the shared desk and the authored task prompts.
 export const dd365Texts = {
   'zh-HK': {
+    leadIn: '課堂安排',
+    clarify: '學生卡住時',
+    exitCheck: '離堂前',
+    planExtra: '按時長帶領、追問及評估',
+    overlayTrial: '開啟疊圖實驗',
+    notebookName: '我的練習',
+    bookName: '插圖冊',
+    practiceHint: '插圖冊與練習答案分開儲存。核對和解析不會傳給老師。',
+    numberScope: '派題會帶入這組數值。筆畫、練習和答案不會傳送。',
+    customActivity: '按題目所示的數值推算，只改一項數值再比較。',
+    storyName: '紙偶故事',
+    filmName: '剪接室電影',
+    storySeparate: '故事和電影分開儲存。請返回相應的片場開啟作品。',
+    alsoOpen: '還有另一份作品未儲存',
+    evidenceFull: '證據欄空間不足。請先縮短原有文字。',
+    useReading: '帶入這次觀察',
+    quick: '回答',
+    lab: '探究',
+    labTitle: '我的探究',
+    lessonPlan: '教師教案',
+    planPrint: '預覽及下載教案',
+    coaching: '帶領方法',
+    tryLocal: '另開學生頁試做',
+    openPrompt: '回到題目',
+    drafts: '尚未儲存的回答',
+    myTask: '老師的題目',
+    otherStep: '切換題目',
+    optional: '選填',
+    moreEvidence: '補充做法和證據',
+    returnFile: '請經老師指定的渠道交回這份 PDF。',
+    checkProject: '請到「下載項目」查看最新的作品檔。若已取消，請重新儲存。',
+    checkResponse: '請先在「下載項目」找到這份功課 PDF。取消了下載？請再試一次。',
+    confirmed: '已找到作品檔',
+    confirmPdf: '已找到這份 PDF',
+    stillWorking: '尚未儲存',
+    checked: '已確認保留這個版本。',
+    returnNotice: '請將這份 PDF 交給老師。',
+    noAuto: '離開前請儲存進度。下次按「開啟舊作」選取作品檔。',
+    privateReturn: '只會下載這一題的回答。其他題目的草稿保留在本頁。',
+    startHere: '開始試驗',
+    labWrite: '記下發現',
+    typeGame: '遊戲',
+    typeStudio: '創作實驗',
+    typeTool: '學習工具',
+    typeLab: '探究實驗室',
+    caseLabel: '題號',
+    answersOnly: '作品和功課分開儲存。',
+    checkEdit: '這份回答有新改動，請重新下載。',
+    again: '稍後確認',
+    reviewOnly: '這份功課只供閱讀比較。',
+    privateSave: '作品檔留給自己，下次可在這裏繼續。',
+    pendingHint: '尚有未儲存的內容。離開前請保留最新版本。',
+    typedTask: '以下是舊作的題目，活動畫面維持不變。',
+    outOfStep: '另一個題目',
+    legacyPrompt: '舊作沒有題目。開啟後請核對目前題目。',
+    assignmentNote: '學生頁會固定顯示這一步。投影轉頁不會替學生更改功課。',
+    previewTitle: '列印預覽',
+    printBack: '返回',
+    saveHTML: '下載 HTML',
+    noPrint: '未能開啟列印視窗。請直接下載 PDF。',
+    printHint: '可直接下載圖像版 PDF。如需選取文字，請下載 HTML 或使用系統列印。',
+    systemPrint: '系統列印',
+    savePDF: '下載 PDF',
+    pdfError: '未能建立 PDF。請下載 HTML，以瀏覽器開啟後列印。',
+    moveHere: '轉至本頁',
+    moveHint: '將投影移至本頁，保留步驟、計時及筆畫。',
+    circleTopic: '預設課題 · 圓與直線（弦長）',
+    presetScope: '按目前題號的原始設定派題。自訂數值、筆畫和學生答案會留在本頁。',
     graphics: '繪圖方式',
     flat: '另開輕量版',
     depth: '另開立體版',
@@ -684,7 +172,7 @@ export const dd365Texts = {
     disabled: '目前沒有可以復原的步驟。',
     original: '原有工具',
     files: '檔案',
-    desk: '教學',
+    desk: '教師備課',
     close: '關閉',
     return: '返回活動',
     done: '完成',
@@ -693,12 +181,12 @@ export const dd365Texts = {
     frameOnly: '課堂工具已切換為繁體中文，原有教材保留原文。',
     fullLang: '已切換至繁體中文。',
     room: '教師桌',
-    plan: '備課',
+    plan: '教案',
     send: '派題',
-    review: '看回應',
+    review: '看功課',
     team1: '個人',
     team2: '二人一組',
-    team3: '小組',
+    team3: '全班',
     length: '課堂時間',
     minutes: '分鐘',
     timed: '建議時間',
@@ -729,7 +217,7 @@ export const dd365Texts = {
     question: '本節問題',
     penHint: '在題目上畫線，或點選起點和終點。切換步驟後可返回查看。',
     presentHint: '投影只顯示預設題目和課堂筆畫。請在返回教學頁前停止分享螢幕。',
-    blocked: '視窗未能開啟。請選「在本頁投影」。',
+    blocked: '視窗未能開啟。請選「投影題目」在本頁投影。',
     onPage: '結束後返回本頁活動。',
     showWork: '示範目前作品',
     showWorkHint: '這會顯示作品現有內容。請先檢查姓名、相片和答案。',
@@ -737,63 +225,67 @@ export const dd365Texts = {
     more: '教學提示與資料',
     expected: '學習成果',
     check: '課前留意',
-    choose: '選擇開場步驟',
-    handout: '下載任務紙',
-    print: '列印或另存 PDF',
+    choose: '指定學生步驟',
+    handout: '另存網頁版任務紙',
+    print: '預覽任務紙與 PDF',
     assignBody: '學生開啟後會看見所選步驟，然後進入相同的活動示例。',
     link: '複製題目連結',
     qr: '學生題目二維碼',
-    noLink: '這個版本只在本機使用。請投影題目或下載任務紙交給學生。',
-    noState: '連結只包含預設步驟，不會傳送目前作品、姓名或答案。學生仍須有權使用學校入口。',
+    noLink: '本機版可另開學生頁試做，或下載任務紙。其他裝置請使用學校入口。',
+    noState: '只分享活動、題號和步驟。學生不會看到這裏的作品或回答。',
     copied: '已複製題目連結。',
     selectLink: '請複製已選取的網址。',
     openTask: '開始活動',
     safety: '不含作答資料',
-    taskHint: '活動後，在「檔案」開啟「學習卡」，寫下自己的發現。',
-    filesTitle: '作品與學習卡',
-    work: '目前作品',
-    continue: '繼續編輯',
-    save: '下載工作檔',
-    open: '開啟工作檔',
-    solo: '課堂紀錄',
-    card: '學習卡',
-    cardHint: '寫下觀察，下載後交給老師。',
-    fileHint: '工作檔和學習卡用途不同。離開前請另存所需檔案。',
-    noFile: '目前畫面可另存學習卡。',
-    tip: '只保留在這個分頁，不會自動交給老師。',
-    safe: '毋須填寫姓名。請避免寫入個人資料。',
-    a0: '我的想法',
-    a1: '我做了甚麼',
-    a2: '我的證據',
-    ph0: '我原先認為……',
-    ph1: '我改動了……',
-    ph2: '我觀察到……因此……',
-    openCard: '開啟學習卡',
-    downloadCard: '下載學習卡',
-    printCard: '列印學習卡',
-    workCard: '交給老師的檔案為 .dd365card。原有作品請另存工作檔。',
-    nothing: '請先寫下一項觀察。',
-    wrong: '這份學習卡不適用。請核對作品編號、活動和檔案內容。',
-    replace: '用檔案取代現有學習卡？',
-    replaceHint: '目前這張學習卡的內容將會被取代，課堂作品維持不變。',
+    taskHint: '先完成活動，再按「回答」寫下發現。下載功課 PDF 後，按老師指定的方法交回。',
+    filesTitle: '我的作品與功課',
+    work: '匯出作品',
+    continue: '留給自己，下次繼續',
+    save: '儲存進度',
+    open: '開啟舊作',
+    solo: '交給老師',
+    card: '回答與交功課',
+    cardHint: '看題目，寫下發現，下載功課 PDF。',
+    fileHint: '作品檔可在這裏重新編輯，可能包含私人資料。功課 PDF 只收錄題目和回答。',
+    noFile: '這個活動可下載書面回答。',
+    tip: '本頁不會自動儲存或交功課。',
+    safe: '請勿填寫姓名或個人資料。',
+    a0: '我的回答',
+    a1: '我怎樣試',
+    a2: '我看到的證據',
+    ph0: '我認為……因為……',
+    ph1: '我試過……',
+    ph2: '我看到……',
+    openCard: '開啟之前的回答',
+    downloadCard: '下載功課 PDF',
+    printCard: '預覽',
+    workCard: '請自行將原來的 PDF 交給老師。它不包含相片、錄音或可編輯的作品。',
+    numberedCard: 'Safari 加上編號的副本（如 .dd365card-2）可直接開啟，毋須改名。',
+    nothing: '請先寫下你的回答。',
+    wrong: '請選取本活動下載的功課 PDF 或舊版回答檔。',
+    replace: '取代這一題的回答？',
+    replaceHint: '未儲存的文字將被取代。其他題目和作品不會改變。',
     confirm: '確認取代',
     ready: '已建立下載，請檢查下載資料夾。',
-    opened: '已開啟本作品的學習卡。',
-    reviewTitle: '比較同一題的回應',
-    collect: '開啟學生學習卡',
-    moreCards: '加入學習卡',
-    how: '請學生從「檔案」下載學習卡，經學校原有渠道交回。可一次選取多份檔案，在本機並排閱讀。',
-    accepts: '只讀取本活動的 .dd365card，每次課堂最多 50 份。關閉分頁後清除。',
+    opened: '已開啟回答。',
+    reviewStudents: '比較學生的回答',
+    unrecordedPrompt: '這份舊作沒有記錄題目。',
+    restoreStepHint: '將開啟以下題目和回答。活動畫面維持不變。',
+    reviewTitle: '比較學生的回答',
+    collect: '開啟學生功課',
+    moreCards: '再加入',
+    how: '學生按「回答」下載功課 PDF，經學校原有渠道交回。可直接閱讀 PDF，或一次選取多份在這裏比較。',
+    accepts: '可讀取本活動的原始功課 PDF 和舊版回答檔，最多 50 份。列印或轉存後的 PDF 只能閱讀。關閉分頁後清除。',
     loaded: '已讀取',
     omit: '未能加入',
-    badGroup: '只接受本活動的有效學習卡。請核對檔案、大小和數量。',
+    badGroup: '請核對活動和檔案。每次最多 50 份，請使用原始功課 PDF。',
     clearGroup: '清除這批回應',
     areYouSure: '從本頁清除全部回應？',
     stillThere: '原來下載的檔案不會刪除。',
     clear: '清除',
     blank: '未填寫',
     side: '選兩份並排閱讀',
-    response: '學習卡',
+    response: '回答',
     prevCard: '上一份',
     nextCard: '下一份',
     error: '這個操作暫時未能使用，請查看原有工具。',
@@ -805,7 +297,7 @@ export const dd365Texts = {
     guide: '操作說明',
     shortcuts: '投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。',
     fileClass: '下載及分享',
-    report: '學習卡摘要',
+    report: '功課摘要',
     take: '用此步驟開始',
     join: '學生預覽',
     manual: '返回教師桌',
@@ -814,6 +306,74 @@ export const dd365Texts = {
     tag: '課堂',
   },
   en: {
+    leadIn: 'How to run it',
+    clarify: 'If pupils get stuck',
+    exitCheck: 'Before pupils leave',
+    planExtra: 'Pacing, prompts and assessment',
+    overlayTrial: 'Open overlay experiment',
+    notebookName: 'My practice',
+    bookName: 'Diagram book',
+    practiceHint: 'Save diagram books and practice answers separately. Checking and explanations stay private.',
+    numberScope: 'The task includes these values. Drawings, practice and answers stay private.',
+    customActivity: 'Use the values on this question. Change one variable at a time.',
+    storyName: 'Puppet story',
+    filmName: 'Edited film',
+    storySeparate: 'Save the story and edited film separately. Open each in the studio where you made it.',
+    alsoOpen: 'Another project still needs saving',
+    evidenceFull: 'Shorten your existing evidence to make room.',
+    useReading: 'Include this observation',
+    quick: 'Answer',
+    lab: 'Explore',
+    labTitle: 'My investigation',
+    lessonPlan: 'Teaching plan',
+    planPrint: 'Preview lesson plan',
+    coaching: 'How to lead',
+    tryLocal: 'Try in a student tab',
+    openPrompt: 'Back to question',
+    drafts: 'Unsaved responses',
+    myTask: 'My task',
+    otherStep: 'Change question',
+    optional: 'Optional',
+    moreEvidence: 'Add method and evidence',
+    returnFile: 'Return this PDF through your usual school channel.',
+    checkProject: 'Check Downloads for the latest project. Save again if you cancelled.',
+    checkResponse: 'Find this PDF in Downloads. If you cancelled, try again.',
+    confirmed: 'I found the file',
+    confirmPdf: 'I found the PDF',
+    stillWorking: 'Unsaved',
+    checked: 'This copy is confirmed.',
+    returnNotice: 'Now send the file to your teacher.',
+    noAuto: 'Save before leaving. Use Open project next time.',
+    privateReturn: 'Only this question is downloaded. Other drafts stay in the tab.',
+    startHere: 'Try it',
+    labWrite: 'Record a finding',
+    typeGame: 'Game',
+    typeStudio: 'Creative studio',
+    typeTool: 'Learning tool',
+    typeLab: 'Learning lab',
+    caseLabel: 'Case',
+    answersOnly: 'Project and response are saved separately.',
+    checkEdit: 'The response changed. Download a new copy.',
+    again: 'Later',
+    reviewOnly: 'Review only.',
+    privateSave: 'Keep the project file for your next visit.',
+    pendingHint: 'Save your latest changes before leaving.',
+    typedTask: 'Showing the prompt from a saved response. The activity stays as it was.',
+    outOfStep: 'Different question',
+    legacyPrompt: 'This old file has no question. Verify the current task after opening.',
+    assignmentNote: 'Student tabs keep the assigned step when the board advances.',
+    previewTitle: 'Print preview',
+    printBack: 'Back',
+    saveHTML: 'Save HTML',
+    noPrint: 'Could not open a print dialog. Save the PDF instead.',
+    printHint: 'The PDF is an image. For selectable text, save HTML or use system print.',
+    systemPrint: 'Print',
+    savePDF: 'Save PDF',
+    pdfError: 'Could not create a PDF. Open the saved HTML in a browser to print it.',
+    moveHere: 'Move here',
+    moveHint: 'Move the board here with its step, timer and marks.',
+    circleTopic: 'Preset · Circle and line (chord length)',
+    presetScope: 'Assigns the original case. Custom values, drawing and responses stay here.',
     graphics: 'Rendering',
     flat: 'Open a lighter view',
     depth: 'Open the 3D view',
@@ -837,7 +397,7 @@ export const dd365Texts = {
     disabled: 'There is nothing to undo yet.',
     original: 'Original tools',
     files: 'Files',
-    desk: 'Teach',
+    desk: 'For teachers',
     close: 'Close',
     return: 'Back to activity',
     done: 'Done',
@@ -851,7 +411,7 @@ export const dd365Texts = {
     review: 'Review',
     team1: 'Individual',
     team2: 'Pairs',
-    team3: 'Groups',
+    team3: 'Whole class',
     length: 'Lesson time',
     minutes: 'min',
     timed: 'Suggested time',
@@ -882,7 +442,7 @@ export const dd365Texts = {
     question: 'Lesson question',
     penHint: 'Draw, or tap two endpoints. Your marks stay with this step.',
     presentHint: 'The board shows preset prompts and marks only. Stop sharing before you return to the desk.',
-    blocked: 'Window unavailable. Choose Present here.',
+    blocked: 'Window unavailable. Choose Present to use this page.',
     onPage: 'Return to this activity after presenting.',
     showWork: 'Show current work',
     showWorkHint: 'The current work will be visible. Check names, photos and answers first.',
@@ -891,56 +451,60 @@ export const dd365Texts = {
     expected: 'Outcome',
     check: 'Before class',
     choose: 'Start at',
-    handout: 'Save task sheet',
-    print: 'Print or save PDF',
+    handout: 'Save HTML sheet',
+    print: 'Preview task sheet',
     assignBody: 'Students see the chosen prompt, then enter the same example.',
     link: 'Copy task link',
     qr: 'Student task QR code',
-    noLink: 'This version is local. Present the prompt or give students the task sheet.',
-    noState:
-      'Links contain a preset step only. No session, names or answers are sent. Students need access to the site.',
+    noLink: 'Try a student tab or save a sheet here. Use the school site on other devices.',
+    noState: 'Only the activity, case and step are shared. Work and responses stay private.',
     copied: 'Link copied.',
     selectLink: 'Copy the selected address.',
     openTask: 'Start activity',
     safety: 'No responses included',
-    taskHint: 'After the activity, open Response card in Files to record a finding.',
-    filesTitle: 'Work and responses',
-    work: 'Current work',
-    continue: 'Keep editing',
-    save: 'Save project',
+    taskHint: 'Try the activity, then open Answer. Download your PDF and return it as instructed.',
+    filesTitle: 'My work',
+    work: 'Export work',
+    continue: 'Continue later',
+    save: 'Save progress',
     open: 'Open project',
-    solo: 'Class record',
-    card: 'Response card',
-    cardHint: 'Record a finding and give the file to your teacher.',
-    fileHint: 'Projects and response cards are separate. Save what you need before leaving.',
-    noFile: 'Save a response card for this activity.',
-    tip: 'Kept in this tab only. Nothing is sent automatically.',
-    safe: 'No name needed. Leave out personal details.',
-    a0: 'My prediction',
+    solo: 'For my teacher',
+    card: 'My response',
+    cardHint: 'Read the question, respond and save a PDF.',
+    fileHint: 'Projects may contain private media. Response PDFs include only the question and your answers.',
+    noFile: 'You can download a written response.',
+    tip: 'No autosave or automatic submission.',
+    safe: 'Leave out names and personal details.',
+    a0: 'My answer',
     a1: 'What I tried',
     a2: 'My evidence',
-    ph0: 'At first I thought…',
-    ph1: 'I changed…',
-    ph2: 'I noticed… so…',
-    openCard: 'Open response',
-    downloadCard: 'Save response',
-    printCard: 'Print response',
-    workCard: 'Give the .dd365card file to your teacher. Save the project separately.',
-    nothing: 'Add one observation first.',
-    wrong: 'This card cannot be used here. Check the activity and the file.',
-    replace: 'Replace this response with the selected file?',
-    replaceHint: 'Only the response card will be replaced. Your activity stays intact.',
+    ph0: 'I think … because …',
+    ph1: 'I tried …',
+    ph2: 'I observed …',
+    openCard: 'Open a response',
+    downloadCard: 'Download PDF',
+    printCard: 'Preview',
+    workCard: 'Return the original PDF yourself. It contains no project, photos or voice recordings.',
+    numberedCard: 'You can open numbered Safari copies such as .dd365card-2 without renaming them.',
+    nothing: 'Write your answer first.',
+    wrong: 'Choose a response PDF or legacy response from this activity.',
+    replace: 'Replace this answer?',
+    replaceHint: 'Unsaved text for this question will be replaced. Other tasks and projects stay intact.',
     confirm: 'Replace',
     ready: 'Download started. Check your Downloads.',
-    opened: 'Response card opened.',
+    opened: 'Response opened.',
+    reviewStudents: 'Compare student responses',
+    unrecordedPrompt: 'The original question was not recorded.',
+    restoreStepHint: 'Open these answers with the following prompt. The activity itself stays in place.',
     reviewTitle: 'Compare responses',
-    collect: 'Open student cards',
-    moreCards: 'Add cards',
-    how: 'Students save a card in Files and hand it in through your existing channel. Select several files to compare them here.',
-    accepts: 'Only .dd365card files for this activity. Up to 50 in this tab. Closing the tab clears the list.',
+    collect: 'Open student work',
+    moreCards: 'Add more',
+    how: 'Pupils download a PDF in Answer and return it through the usual school channel. Read the PDF or select several originals here to compare.',
+    accepts:
+      'Up to 50 original response PDFs or older responses from this activity. Reprinted PDFs are for reading only. Cleared when the tab closes.',
     loaded: 'Loaded',
     omit: 'Skipped',
-    badGroup: 'Check the activity, file size and the 50-card limit.',
+    badGroup: 'Check activity and original files. Up to 50 responses per session.',
     clearGroup: 'Clear these cards',
     areYouSure: 'Remove all responses from this tab?',
     stillThere: 'Your downloaded files will be untouched.',
@@ -968,51 +532,312 @@ export const dd365Texts = {
     tag: 'Class',
   },
 }
+
+
+// Author the three activities here. A public day is presentation, the stable key travels in saved work.
+import slot from '../lesson/release.json'
+
+type Pair = Record<Locale, string>
+type Task = {
+  code: string, target: string, team?: 1|2|3, topic: Pair, ask: Pair, doIt: Pair, explain: Pair, expect: Pair, coach: Pair[],
+  timing: Record<'5'|'10'|'20'|'probe'|'exit', Pair>
+}
+type Profile = {
+  title: Pair, description: Pair, accent: string, subjectKey: string, subject: Pair, team: 1|2|3,
+  limit: Pair, words: Record<string, Pair>, tasks: Task[]
+}
+export const activity: Profile = {
+  "title": {
+    "zh-HK": "衝線的一刻",
+    "en": "At the Finish Line"
+  },
+  "description": {
+    "zh-HK": "從起跑看到衝線。全班分兩次從不同鏡位投票，比較票數變化，再以高速畫格核對。兩人亦可逐格取證。",
+    "en": "Watch a full sprint, vote from each of two camera angles and compare the counts. Review the finish with high-speed evidence, or investigate in pairs."
+  },
+  "subjectKey": "stem",
+  "subject": {
+    "zh-HK": "體育・科學",
+    "en": "PE and science"
+  },
+  "team": 2,
+  "limit": {
+    "zh-HK": "一般影片的角度和每秒格數有限。課堂判讀不能代替正式賽事裁決。",
+    "en": "Ordinary cameras have limited angles and frame rates. This is a classroom exercise."
+  },
+  "accent": "#973526",
+  "words": {},
+  "tasks": [
+    {
+      "code": "track",
+      "topic": {
+        "zh-HK": "判讀終點",
+        "en": "Call the finish"
+      },
+      "ask": {
+        "zh-HK": "鞋尖先過終點，誰才贏了？",
+        "en": "If a shoe crosses first, who wins?"
+      },
+      "doIt": {
+        "zh-HK": "兩人投票後，切換斜角觀察視差。回到正側面，按「只看軀幹」，逐格找出首次到達的一格。",
+        "en": "After both votes, try Angle to see parallax. Return to Side, choose Torso only and step to first contact."
+      },
+      "explain": {
+        "zh-HK": "保留本格和上一格，比較時間，再核對判讀。第 3 場兩人若在兩格之間越線，能否證明平手？",
+        "en": "Pin the pair, compare the times and verify. In heat 3, if both cross between frames, does that prove a tie?"
+      },
+      "expect": {
+        "zh-HK": "附畫格編號的判讀",
+        "en": "A call supported by frame numbers"
+      },
+      "coach": [
+        {
+          "zh-HK": "先播放慢鏡，兩人輪流獨立投票。第一票會暫時隱藏。",
+          "en": "Replay the finish and vote in turn. The first vote stays hidden until both have voted."
+        },
+        {
+          "zh-HK": "兩人投票後，切換斜角觀察視差。回到正側面，按「只看軀幹」，逐格找出首次到達的一格。",
+          "en": "After both votes, try Angle to see parallax. Return to Side, choose Torso only and step to first contact."
+        },
+        {
+          "zh-HK": "保留本格和上一格，比較時間，再核對判讀。第 3 場兩人若在兩格之間越線，能否證明平手？",
+          "en": "Pin the pair, compare the times and verify. In heat 3, if both cross between frames, does that prove a tie?"
+        }
+      ],
+      "target": "#race, #frame",
+      "timing": {
+        "5": {
+          "zh-HK": "先播放慢鏡，兩人輪流獨立投票。第一票會暫時隱藏。",
+          "en": "Replay the finish and vote in turn. The first vote stays hidden until both have voted."
+        },
+        "10": {
+          "zh-HK": "兩人投票後，切換斜角觀察視差。回到正側面，按「只看軀幹」，逐格找出首次到達的一格。",
+          "en": "After both votes, try Angle to see parallax. Return to Side, choose Torso only and step to first contact."
+        },
+        "20": {
+          "zh-HK": "先播放慢鏡，兩人輪流獨立投票。第一票會暫時隱藏。 兩人投票後，切換斜角觀察視差。回到正側面，按「只看軀幹」，逐格找出首次到達的一格。",
+          "en": "Replay the finish and vote in turn. The first vote stays hidden until both have voted. After both votes, try Angle to see parallax. Return to Side, choose Torso only and step to first contact."
+        },
+        "probe": {
+          "zh-HK": "鞋尖先過終點，誰才贏了？",
+          "en": "If a shoe crosses first, who wins?"
+        },
+        "exit": {
+          "zh-HK": "保留本格和上一格，比較時間，再核對判讀。第 3 場兩人若在兩格之間越線，能否證明平手？",
+          "en": "Pin the pair, compare the times and verify. In heat 3, if both cross between frames, does that prove a tie?"
+        }
+      }
+    },
+    {
+      "code": "jury",
+      "team": 3,
+      "topic": {
+        "zh-HK": "全班裁判",
+        "en": "Class jury"
+      },
+      "ask": {
+        "zh-HK": "同一場 60 米短跑，換個角度再看，你的判斷會改變嗎？",
+        "en": "The same 60 m race, a different angle. Would you change your call?"
+      },
+      "doIt": {
+        "zh-HK": "看完第一鏡，老師輸入舉手票數並鎖定。看完第二鏡後再投一次，證據不足也可以選。",
+        "en": "Count hands after the first view and lock the poll. Watch again, then vote afresh. Unsure is a valid choice."
+      },
+      "explain": {
+        "zh-HK": "比較兩輪的總票數和升跌。由老師按「重播揭曉」，用軀幹過線前後兩格解釋判決。",
+        "en": "Compare both totals and changes. Let the teacher reveal the replay. Explain the result with the two torso frames."
+      },
+      "expect": {
+        "zh-HK": "兩輪票數比較和前後兩格證據",
+        "en": "Two polls and two frames of finish evidence"
+      },
+      "coach": [
+        {
+          "zh-HK": "按「播放全程」看 60 米短跑。選一位跑手，觀察他在起跑、途中和衝線時的位置。",
+          "en": "Play the full 60 m race. Follow one runner at the start, halfway and at the finish."
+        },
+        {
+          "zh-HK": "看完第一鏡，老師輸入舉手票數並鎖定。看完第二鏡後再投一次，證據不足也可以選。",
+          "en": "Count hands after the first view and lock the poll. Watch again, then vote afresh. Unsure is a valid choice."
+        },
+        {
+          "zh-HK": "比較兩輪的總票數和升跌。由老師按「重播揭曉」，用軀幹過線前後兩格解釋判決。",
+          "en": "Compare both totals and changes. Let the teacher reveal the replay. Explain the result with the two torso frames."
+        }
+      ],
+      "target": "#juryGo, #juryFrame",
+      "timing": {
+        "5": {
+          "zh-HK": "按「播放全程」看 60 米短跑。選一位跑手，觀察他在起跑、途中和衝線時的位置。",
+          "en": "Play the full 60 m race. Follow one runner at the start, halfway and at the finish."
+        },
+        "10": {
+          "zh-HK": "看完第一鏡，老師輸入舉手票數並鎖定。看完第二鏡後再投一次，證據不足也可以選。",
+          "en": "Count hands after the first view and lock the poll. Watch again, then vote afresh. Unsure is a valid choice."
+        },
+        "20": {
+          "zh-HK": "比較兩輪的總票數和升跌。由老師按「重播揭曉」，用軀幹過線前後兩格解釋判決。",
+          "en": "Compare both totals and changes. Let the teacher reveal the replay. Explain the result with the two torso frames."
+        },
+        "probe": {
+          "zh-HK": "同一場 60 米短跑，換個角度再看，你的判斷會改變嗎？",
+          "en": "The same 60 m race, a different angle. Would you change your call?"
+        },
+        "exit": {
+          "zh-HK": "哪一項的票數變化最大？可以知道誰改了票嗎？原片能否分出先後？",
+          "en": "Which count changed the most? Can we tell who changed their vote? Can the original clip settle it?"
+        }
+      }
+    },
+    {
+      "code": "book",
+      "topic": {
+        "zh-HK": "重看證據",
+        "en": "Revisit the evidence"
+      },
+      "ask": {
+        "zh-HK": "哪次第一印象與最後判斷不同？",
+        "en": "When did your first call change?"
+      },
+      "doIt": {
+        "zh-HK": "交換兩人的預測，以兩格證據解釋為何改變或保留決定。",
+        "en": "Exchange predictions. Use the frame pair to defend or revise a call."
+      },
+      "explain": {
+        "zh-HK": "比較第 1 場與第 3 場的取樣間隔。再把第 1 場的格率減半，判讀有何改變？",
+        "en": "Compare the intervals in heats 1 and 3. Halve the frame rate of heat 1. Does your call change?"
+      },
+      "expect": {
+        "zh-HK": "判讀前後對照",
+        "en": "A before-and-after verdict"
+      },
+      "coach": [
+        {
+          "zh-HK": "找出已核對的一場，細看兩格畫面。若尚未有紀錄，請先選一場挑戰。",
+          "en": "Inspect a verified pair. If the book is empty, choose a heat to investigate first."
+        },
+        {
+          "zh-HK": "交換兩人的預測，以兩格證據解釋為何改變或保留決定。",
+          "en": "Exchange predictions. Use the frame pair to defend or revise a call."
+        },
+        {
+          "zh-HK": "比較第 1 場與第 3 場的取樣間隔。再把第 1 場的格率減半，判讀有何改變？",
+          "en": "Compare the intervals in heats 1 and 3. Halve the frame rate of heat 1. Does your call change?"
+        }
+      ],
+      "target": "#workspace article, #workspace .panel",
+      "timing": {
+        "5": {
+          "zh-HK": "找出已核對的一場，細看兩格畫面。若尚未有紀錄，請先選一場挑戰。",
+          "en": "Inspect a verified pair. If the book is empty, choose a heat to investigate first."
+        },
+        "10": {
+          "zh-HK": "交換兩人的預測，以兩格證據解釋為何改變或保留決定。",
+          "en": "Exchange predictions. Use the frame pair to defend or revise a call."
+        },
+        "20": {
+          "zh-HK": "找出已核對的一場，細看兩格畫面。若尚未有紀錄，請先選一場挑戰。 交換兩人的預測，以兩格證據解釋為何改變或保留決定。",
+          "en": "Inspect a verified pair. If the book is empty, choose a heat to investigate first. Exchange predictions. Use the frame pair to defend or revise a call."
+        },
+        "probe": {
+          "zh-HK": "哪次第一印象與最後判斷不同？",
+          "en": "When did your first call change?"
+        },
+        "exit": {
+          "zh-HK": "比較第 1 場與第 3 場的取樣間隔。再把第 1 場的格率減半，判讀有何改變？",
+          "en": "Compare the intervals in heats 1 and 3. Halve the frame rate of heat 1. Does your call change?"
+        }
+      }
+    },
+    {
+      "code": "local",
+      "topic": {
+        "zh-HK": "自選片段",
+        "en": "Use a clip"
+      },
+      "ask": {
+        "zh-HK": "自己的短片足以分辨先後嗎？",
+        "en": "Can your own video settle the finish?"
+      },
+      "doIt": {
+        "zh-HK": "按軀幹前緣作記號，分別保留過線前後的畫面，核對兩個時間。",
+        "en": "Mark the torso edge. Pin stills before and after the crossing, then compare their times."
+      },
+      "explain": {
+        "zh-HK": "選出影響判讀的因素。獲准後才可匯出截圖。影片不會寫入作品檔。",
+        "en": "Choose a limit on your call. Export stills only with permission. Clips stay out of project files."
+      },
+      "expect": {
+        "zh-HK": "兩格影像與限制說明",
+        "en": "Two images and a limitation"
+      },
+      "coach": [
+        {
+          "zh-HK": "選用經許可的短片，將終點線移至正確位置。",
+          "en": "Choose an authorised video and position the finish line."
+        },
+        {
+          "zh-HK": "按軀幹前緣作記號，分別保留過線前後的畫面，核對兩個時間。",
+          "en": "Mark the torso edge. Pin stills before and after the crossing, then compare their times."
+        },
+        {
+          "zh-HK": "選出影響判讀的因素。獲准後才可匯出截圖。影片不會寫入作品檔。",
+          "en": "Choose a limit on your call. Export stills only with permission. Clips stay out of project files."
+        }
+      ],
+      "target": ".localClip, #localVideo",
+      "timing": {
+        "5": {
+          "zh-HK": "選用經許可的短片，將終點線移至正確位置。",
+          "en": "Choose an authorised video and position the finish line."
+        },
+        "10": {
+          "zh-HK": "按軀幹前緣作記號，分別保留過線前後的畫面，核對兩個時間。",
+          "en": "Mark the torso edge. Pin stills before and after the crossing, then compare their times."
+        },
+        "20": {
+          "zh-HK": "選用經許可的短片，將終點線移至正確位置。 按軀幹前緣作記號，分別保留過線前後的畫面，核對兩個時間。",
+          "en": "Choose an authorised video and position the finish line. Mark the torso edge. Pin stills before and after the crossing, then compare their times."
+        },
+        "probe": {
+          "zh-HK": "自己的短片足以分辨先後嗎？",
+          "en": "Can your own video settle the finish?"
+        },
+        "exit": {
+          "zh-HK": "選出影響判讀的因素。獲准後才可匯出截圖。影片不會寫入作品檔。",
+          "en": "Choose a limit on your call. Export stills only with permission. Clips stay out of project files."
+        }
+      }
+    }
+  ]
+}
+const choices = Object.fromEntries(activity.tasks.map(task => [
+  task.code, { ...task, start: '#' + task.code },
+]))
+const facilitation = {
+  byCode: Object.fromEntries(activity.tasks.map(t => [t.code,t.code])),
+  library: Object.fromEntries(activity.tasks.map(t => [t.code,t.timing])),
+}
 export const dd365Lessons = {
   main: {
-    id: '016',
-    view: 'main',
-    slug: 'finish-line',
-    area: 'explore',
-    subject: {
-      'zh-HK': '體育',
-      en: 'Physical education',
-    },
-    team: 2,
-    doIt: {
-      'zh-HK': '兩人先各自判斷。逐格比較兩個鏡頭，停在軀幹最接近終點線的一格。',
-      en: 'Make independent calls. Step through both angles and stop when the torso is closest to the line.',
-    },
-    explain: {
-      'zh-HK': '哪一格足以支持你的判斷？如果仍然不能判定，還欠甚麼？',
-      en: 'Which frame supports your call? If it is inconclusive, what is missing?',
-    },
-    expect: {
-      'zh-HK': '一張記有格數和判斷依據的圖卡',
-      en: 'A decision card with a frame reference',
-    },
-    limit: {
-      'zh-HK': '一般影片的角度和每秒格數有限。課堂判讀不能代替正式賽事裁決。',
-      en: 'Ordinary cameras have limited angles and frame rates. This is a classroom exercise.',
-    },
-    title: {
-      'zh-HK': '衝線的一刻',
-      en: 'At the Finish Line',
-    },
-    ask: {
-      'zh-HK': '鞋尖先到，誰才贏了這一場？',
-      en: 'Who wins if the first shoe belongs to the other runner?',
-    },
-    start: '',
-    dark: true,
-    accent: '#973526',
-    feature: false,
+    id:slot.key, day:slot.day ?? '◇', view:'main', slug:slot.slug, type:slot.type,
+    subject:activity.subject, team:activity.team, title:activity.title,
+    accent:activity.accent, dark:true, limit:activity.limit, facilitation, choices,
+    ...choices[slot.preset],
   },
 }
-
-export const dd365Files = {
-  main_primary_1: {
-    'zh-HK': '匯出圖卡與列印',
-    en: 'Export or print a card',
-  },
+export const workWords: Record<string,Pair> = {
+  intro:{'zh-HK':'挑戰',en:'Challenge'}, evidence:{'zh-HK':'把觀察加入回應',en:'Add observation to response'},
+  draft:{'zh-HK':'尚未儲存',en:'Unsaved work'}, save:{'zh-HK':'儲存作品',en:'Save work'},
+  open:{'zh-HK':'開啟作品',en:'Open work'}, undo:{'zh-HK':'復原',en:'Undo'}, redo:{'zh-HK':'重做',en:'Redo'},
+  saved:{'zh-HK':'已確認取得作品檔',en:'File confirmed'}, restored:{'zh-HK':'已開啟作品',en:'Work opened'},
+  reset:{'zh-HK':'再試一次',en:'Try again'}, help:{'zh-HK':'玩法',en:'How it works'},
+  local:{'zh-HK':'作品只留在本頁。離開前請儲存作品檔。',en:'Work stays on this page. Save a file before leaving.'},
+  invalid:{'zh-HK':'無法開啟這份作品，原有進度已保留。請選擇本活動的作品檔。',en:'Choose a work file from this activity. Your work has not changed.'},
+  clearTask:{'zh-HK':'要重新開始這道題目嗎？你可以按「復原」取回這一步。',en:'Start this task again? Undo will bring this step back.'},
+  replace:{'zh-HK':'開啟作品會取代目前未儲存的進度。仍要開啟嗎？',en:'Open this file and replace unsaved work?'},
+  changes:{'zh-HK':'選取檔案期間作品有改動，請再選一次。',en:'Your work changed while opening the file. Please choose it again.'},
+  fileHint:{'zh-HK':'作品檔可繼續編輯。回應 PDF 只供分享你填寫的答案。',en:'The work file is editable. A response PDF shares the answers you enter.'},
+  more:{'zh-HK':'下一題',en:'Next task'}, previous:{'zh-HK':'上一題',en:'Previous task'},
+  ...activity.words,
 }

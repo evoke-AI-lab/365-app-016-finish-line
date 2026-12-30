@@ -37,22 +37,24 @@ body.w3.finish {
   color: #c6d2df;
   border-radius: 7px;
   border: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .finish .arena {
-  align-items: stretch;
+  align-items: start;
 }
 .arenaScreen {
   overflow: hidden;
 }
 #race {
   width: 100%;
-  height: clamp(375px, 52vh, 640px);
+  height: clamp(338px, 50svh, 630px);
+  cursor: pointer;
   background: #0d1628;
+  touch-action: manipulation;
 }
 .finish .transport {
-  padding: 16px 20px;
+  padding: 12px 18px;
   gap: 7px;
 }
 .transport .num {
@@ -70,7 +72,7 @@ body.w3.finish {
 }
 .finish .timeline {
   position: relative;
-  min-height: 35px;
+  min-height: 44px;
   display: flex;
   align-items: center;
 }
@@ -81,7 +83,7 @@ body.w3.finish {
 .timeline .ticks {
   position: absolute;
   inset: 0 8px;
-  background: repeating-linear-gradient(to right, #7b94af66 0 1px, transparent 1px 2.5%);
+  background: repeating-linear-gradient(to right, #7b94af66 0 1px, transparent 1px var(--step));
   height: 9px;
 }
 .toggles button[aria-pressed='true'] {
@@ -158,7 +160,7 @@ body.w3.finish {
 .proofFrames canvas,
 .raceBook canvas {
   width: 100%;
-  height: 152px;
+  height: 166px;
 }
 .proofFrames button {
   padding: 0 0 8px;
@@ -167,7 +169,7 @@ body.w3.finish {
   overflow: hidden;
 }
 .proofFrames button span {
-  font: 600 12px var(--mono);
+  font: 600 14px var(--mono);
 }
 .hintSteps li {
   margin-bottom: 14px;
@@ -178,17 +180,17 @@ body.w3.finish {
   gap: 15px;
 }
 .raceBook article {
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
 }
 .raceBook canvas {
-  height: 230px;
+  height: 168px;
   border-radius: 10px;
 }
 .dropMovie {
   display: grid !important;
   justify-items: center;
   align-content: center;
-  min-height: clamp(300px, 55vh, 540px) !important;
+  min-height: clamp(260px, 47svh, 500px) !important;
   background: repeating-linear-gradient(130deg, #101b2e 0 12px, #121f32 12px 24px) !important;
   border: 1px dashed #7894ae !important;
 }
@@ -198,6 +200,9 @@ body.w3.finish {
 }
 .dropMovie span {
   color: var(--sub);
+}
+[data-act="playClip"] svg {
+  pointer-events: none;
 }
 #filmCanvas {
   display: block;
@@ -213,109 +218,631 @@ body.w3.finish {
 #thumbnails figcaption {
   margin-top: 6px;
 }
+
+/* One replay, two independent calls, then a pair of side-on frames. */
+.finish #workspace :is(.over, .note, figcaption, small) { font-size: 14px; }
+.finish #workspace .over { letter-spacing: .05em; }
+.finish #workspace :is(button, select, input[type='range']) { min-height: 44px; }
+.finish #workspace .speed { min-width: 44px; }
+.finish .transport :is(.between,.row), .finish .bookActions { gap: 8px; }
+.finish .transport button, .finish .raceTitle button { min-height: 44px; }
+.finish .controls, .finish .toggles, .finish .localClip .row { flex-wrap: wrap; }
+.finish .controls .row:last-child { flex: 1; justify-content: end; }
+.finish #clock { white-space: nowrap; }
+.finish .timeline .ticks { top: 2px; }
+.finish [data-act=play] svg { pointer-events: none; }
+.finish .verdict, .finish .ballot { gap: 13px; }
+.finish .voting .verdict { align-self: stretch; }
+.finish .reveal {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #101c31;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.finish .reveal span { display: flex; align-items: center; gap: 6px; }
+.finish .reveal strong, .finish figcaption, .finish .raceBook strong { color: var(--accent); }
+.finish .boundary { border-top: 1px solid var(--line); padding-top: 11px; }
+.finish .ballot .call { grid-template-columns: 1fr; }
+.finish .coach.result { padding: 13px 15px; }
+.finish .proofFrames { gap: 7px; }
+.finish .proofFrames button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #352e29;
+}
+.finish .bookIntro { margin: 0 0 16px; color: var(--sub); }
+.finish .raceBook { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.finish .raceBook article { gap: 12px; }
+.finish .raceBook .between { flex-wrap: wrap; gap: 4px; }
+.finish .raceBook .num { white-space: nowrap; }
+.finish .raceBook .upcoming .previewFrame canvas { height: 194px; }
+.finish .raceBook .earned { border-color: #527288; }
+.finish .raceBook .callLine { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 9px 0 5px; }
+.finish .callLine small { color: var(--sub); margin-inline-start: auto; }
+.finish .heatPair { gap: 6px; }
+.finish .heatPair figcaption, .finish .experiment figcaption, #thumbnails figure {
+  text-align: center;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.finish .experiment .seg button { min-height: 44px; flex: 1; }
+.finish .experiment canvas { width: 100%; height: clamp(152px,30svh,275px); border-radius: 10px; }
+.finish .experiment .pair { gap: 7px; }
+.finish .experiment .voteRow .vote { min-height: 44px; }
+.finish .localClip { gap: 10px; }
+.finish #thumbnails canvas { max-height: 170px; object-fit: contain; }
+.finish #thumbnails button { margin-top: 6px; font-size: 14px; }
+.finish #clipLimit { width: 100%; min-width: 0; }
+
+@media (max-width: 1050px) {
+  .finish .raceBook { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) and (min-height: 501px), (max-width: 719px) {
+  #race { height: clamp(294px, 40svh, 490px); }
+  .finish .verdict, .finish .ballot { gap: 10px; }
+  .finish .arena { gap: 10px; }
+  .finish .proofFrames canvas { height: 196px; }
+  .finish .voting .arenaScreen { display: contents; }
+  .finish .voting .pitch { border-radius: 16px 16px 0 0; overflow: hidden; }
+  .finish .voting .transport { display: contents; }
+  .finish .voting { gap: 0; border-radius: 16px; background: var(--white); }
+  .finish .voting .controls { padding: 10px 14px 0; }
+  .finish .voting .timeline { margin-inline: 14px; }
+  .finish .voting .verdict { order: 1; border: 0; border-radius: 0; box-shadow: none; padding-block: 5px 14px; }
+  .finish .voting .score { order: 2; }
+  .finish .voting .toggles { order: 3; padding: 0 14px; }
+  .finish .voting #frameHint { order: 4; padding: 6px 14px 14px; }
+  .finish .voting .boundary { order: 5; }
+  .finish .ballot .call { grid-template-columns: max-content 1fr; align-items: center; gap: 20px; }
+  .finish .titleRow { flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  .finish .titleRow > .seg { width: 100%; }
+  .finish .titleRow > .seg button { flex: 1; font-size: 14px; padding: 6px; }
+  .finish .titleRow { gap: 4px; margin-bottom: 10px; }
+  .finish .raceTitle { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .finish .raceTitle button { font-size: 16px; gap: 6px; padding: 0; }
+  .finish .raceTitle .over { padding-left: 7px; }
+  .finish .raceTitle .fps { padding: 4px; }
+  #race { height: clamp(222px, 33svh, 340px); }
+  .finish .transport { gap: 3px; padding: 10px 12px; }
+  .finish .transport :is(.row, .between) { gap: 6px; }
+  .finish .controls .row:last-child { justify-content: space-between; }
+  .finish .speed { padding: 3px 6px; }
+  .finish .toggles button { padding-inline: 7px; }
+  .finish .toggles button.solid svg { display: none; }
+  .finish .raceBook { grid-template-columns: minmax(0, 1fr); }
+  .finish .proofFrames canvas { height: 153px; }
+  .finish .voteRow { gap: 6px; }
+  .finish .voteRow .vote { padding: 7px 5px; min-height: 46px; }
+  .finish .ballot .call { gap: 6px; grid-template-columns: 1fr; }
+  .finish .experiment { gap: 10px; }
+  .finish .voting .controls { padding-inline: 10px; }
+}
+@media (max-width: 400px) {
+  .finish .titleRow .seg svg, .finish .toggles [data-act='isolate'] svg { display: none; }
+  .finish .titleRow > .seg button { padding-inline: 3px; }
+  .finish .raceTitle .over { padding-inline: 5px 0; }
+  .finish .raceTitle button { font-size: 15px; }
+  .finish .proofFrames canvas { height: 141px; }
+  .finish .verdict { padding-inline: 12px; }
+}
+@media (max-width: 376px) {
+  .finish .transport .controls { flex-wrap: nowrap; }
+  .finish .transport .controls .row:last-child { flex-direction: row-reverse; flex-wrap: wrap; }
+  .finish #clock { white-space: normal; font-family: inherit; flex: 1; text-align: right; }
+  .finish .toggles .grow { display: none; }
+  .finish .toggles button { padding-inline: 5px; }
+}
+
+/* Keep calibration in sight on portrait screens. */
+.finish .localNotes { gap: 12px; }
+.finish .localNotes .between { flex-wrap: wrap; gap: 4px; }
+.finish #filmCanvas { background: #0d1628; border-radius: 9px; }
+.finish #filmCanvas[aria-busy="true"] { opacity: .68; cursor: wait; }
+.finish .filmStage { position: relative; display: grid; justify-items: center; min-width: 0; }
+.finish #clipStatus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: #0d1628e6;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  pointer-events: none;
+}
+.finish #clipStatus:empty { display: none; }
+.finish .clipControls { gap: 7px; }
+.finish #localTime { margin-inline: auto; font-size: 14px; }
+.finish .clipCalibration { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; }
+.finish .clipCalibration label { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.finish .clipCalibration select { min-width: 84px; }
+.finish .localClip .clipControls { flex-wrap: nowrap; }
+.finish #thumbnails .revisit { padding: 0; width: 100%; overflow: hidden; border-radius: 8px; }
+.finish #thumbnails .removeStill { padding-inline: 7px; }
+@media(max-width: 700px) {
+  .finish .localClip { gap: 6px; padding: 12px; }
+  .finish .localClip .clipControls { gap: 5px; }
+  .finish .clipCalibration { gap: 10px; font-size: 14px; }
+  .finish .clipCalibration label:last-child { max-width: 128px; }
+  .finish .clipActions button { padding-inline: 7px; }
+}
+@media(max-width: 362px) {
+  .finish .localClip .clipControls { gap: 3px; }
+  .finish .clipControls #localTime { font-family: inherit; }
+}
+/* The native WebKit menu can ignore min-height at its intrinsic text size. */
+.finish #workspace select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 46px;
+  padding-right: 29px;
+  background-color: var(--white);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--sub) 50%),
+    linear-gradient(135deg, var(--sub) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 52%, calc(100% - 11px) 52%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+@media (max-width: 415px) {
+  .finish #clock { font-family: inherit; font-variant-numeric: tabular-nums; }
+}
+.finish #workspace button { scroll-margin-block: 12px; }
+
+/* A phone on its side keeps both lanes beside the ballot. */
+@media (min-width: 720px) and (max-height: 500px) {
+  .w3.finish #studio .investigate { margin-block: 5px; }
+  .finish .titleRow { margin-block: 0 5px; }
+  .finish .raceTitle button { font-size: 16px; padding-right: 0; gap: 6px; }
+  .finish .titleRow .seg button { padding-inline: 8px; }
+  .finish .arena { grid-template-columns: minmax(0, 1fr) minmax(282px, 34%); gap: 10px; }
+  .finish .verdict { padding: 11px; }
+  .finish .verdict, .finish .ballot { gap: 8px; }
+  .finish .verdict h2 { font-size: 19px; }
+  .finish .verdict .score { order: 3; }
+  .finish .verdict .boundary { order: 4; }
+  .finish .transport { padding: 7px 10px; gap: 3px; }
+  .finish .transport .toggles button { padding-inline: 7px; }
+  .finish .voteRow .vote { padding-inline: 4px; }
+  .finish .proofFrames canvas { height: 125px; }
+  #race { height: clamp(176px, calc(100svh - 185px), 272px); }
+}
+
+/* The highlighted pair sits on the original clock. A strike marks a missing sample. */
+.finish .sampleTicks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+  font: 650 14px var(--mono);
+  text-align: center;
+  color: var(--sub);
+}
+.finish .sampleTicks span {
+  padding: 3px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.finish .sampleTicks .selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #372e26;
+}
+.finish .sampleTicks .missing {
+  border-style: dashed;
+  background: transparent;
+  text-decoration: line-through 2px;
+}
+.finish .experiment .seg button { padding-inline: 5px; font-size: 14px; line-height: 1.25; }
+.finish .experiment { gap: 10px; }
+.finish .experiment .coach { padding: 10px 12px; }
+.finish .experiment canvas { height: clamp(136px, 26svh, 270px); }
+.finish .proofFrames button span, .finish .heatPair figcaption { white-space: normal; line-height: 1.4; }
+@media (max-width: 380px) {
+  .finish .experiment .seg { gap: 2px; }
+  .finish .experiment .seg button { padding-inline: 2px; }
+  .finish .proofFrames button span, .finish .heatPair figcaption { font-family: inherit; }
+}
+
+/* Leave the camera switch and transport operable together during the walk. */
+@media (min-width: 961px) {
+  .w3.finish #studio:has(.reviewing .arenaScreen .guide-target) + .w3-guide {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    right: max(16px, (100vw - 1480px) / 2);
+    left: auto;
+    width: clamp(296px, 28vw, 358px);
+  }
+}
+
+/* Give the guide a dock of its own on phones and tablets. The race can
+   still scroll from the camera switch to the verdict without passing behind it. */
 @media (max-width: 960px) {
-  .raceBook {
-    grid-template-columns: 1fr 1fr;
+  body.w3.finish [data-dd365-work]:has(> .w3-guide:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
   }
-  #race {
-    height: clamp(316px, 42vh, 550px);
+  .w3.finish #studio:has(+ .w3-guide:not([hidden])) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding-bottom: 14px;
+    scroll-padding-block: 12px;
   }
-  .verdict .call {
-    grid-template-columns: 105px 1fr;
-    align-items: center;
+  .w3.finish #studio + .w3-guide {
+    position: static;
+    flex: 0 0 auto;
+    margin: 0 auto;
+    width: 100%;
+    max-height: 42svh;
+    border-radius: 16px 16px 0 0;
+    border-color: #536d88;
+    padding: 5px 14px max(8px, env(safe-area-inset-bottom));
+    box-shadow: 0 -3px 18px #09111b66;
   }
-  .proofFrames canvas {
-    height: 210px;
+  .w3.finish #studio + .w3-guide h3 { display: inline; font-size: 16px; margin-right: 8px; color: var(--accent); }
+  .w3.finish #studio + .w3-guide p { display: inline; font-size: 15px; line-height: 1.4; }
+  .w3.finish #studio + .w3-guide > div:last-child { margin-top: 6px; }
+}
+@media (max-width: 960px) and (max-height: 500px) and (min-width: 660px) {
+  body.w3.finish [data-dd365-work]:has(> .w3-guide:not([hidden])) { flex-direction: row; }
+  .w3.finish #studio:has(+ .w3-guide:not([hidden])) {
+    min-width: 0;
+    width: auto;
+    height: 100svh;
+    padding-inline: 10px;
   }
-  .w3 .verdict {
-    gap: 12px;
+  .w3.finish #studio + .w3-guide { width: 32%; max-height: 100svh; border-radius: 12px 0 0 12px; }
+  .w3.finish #studio:has(+ .w3-guide:not([hidden])) :is(.arena,.juryGrid) { grid-template-columns:minmax(0,1fr); }
+  .w3.finish #studio:has(+ .w3-guide:not([hidden])) :is(.titleRow,.investigate) { flex-wrap: wrap; }
+}
+
+/* Size each tab to its own bilingual label, even on a 320 px display. */
+@media (max-width: 670px) {
+  .w3.finish #studio .investigate nav { grid-template-columns: auto auto auto; }
+  .w3.finish #studio .investigate nav button {
+    padding-inline: 1px;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  .w3.finish #sheet:has(.experiment) {
+    max-height: calc(100svh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
   }
 }
-@media (max-width: 650px) {
-  .finish .titleRow > .seg {
-    width: 100%;
-  }
-  .finish .titleRow > .seg button {
-    flex: auto;
-  }
-  .finish .titleRow {
-    gap: 5px;
-  }
-  .finish .raceTitle {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .finish .raceTitle button {
-    font-size: 18px;
-    gap: 8px;
-    padding-block: 0;
-    min-height: 34px;
-  }
-  #race {
-    height: clamp(240px, 36svh, 340px);
-  }
-  .finish .transport {
-    gap: 5px;
-    padding: 12px;
-  }
-  .w3.finish .transport .square {
-    min-width: 38px;
-    height: 40px;
-    min-height: 40px;
-  }
-  .finish .transport .num {
-    font-size: 12px;
-  }
-  .finish .transport .row,
-  .finish .transport .between {
-    gap: 6px;
-  }
-  .finish .transport .note {
-    font-size: 12px;
-  }
-  .finish .speed {
-    padding: 3px 7px;
-    min-width: 35px;
-    min-height: 38px;
-  }
-  .finish .toggles button {
-    font-size: 13px;
-    padding: 8px 9px;
-  }
-  .verdict .call {
-    grid-template-columns: 64px 1fr;
-  }
-  .voteRow .vote {
-    padding: 8px 7px;
-    min-height: 44px;
-    font-size: 13px;
-  }
-  .voteRow {
-    gap: 6px;
-  }
-  .proofFrames canvas {
-    height: 158px;
-  }
-  .raceBook {
-    grid-template-columns: 1fr;
-  }
+
+/* Class jury. The four camera controls share one clock and stay on screen
+   throughout the review. Only the tally panel changes when results are sealed. */
+.juryRoom { --mint: #6af6dc; max-width:1480px; margin:auto; }
+.juryRoom :is(p,h1,h2) { margin:0; }
+.juryRoom .juryLabel { position:absolute; width:max-content; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.juryRoom [hidden] { display:none!important }
+.juryTop,.juryHead,.juryTips,.juryActions,.juryTransport,#juryCameras { display:flex; align-items:center; gap:10px; }
+.juryTop { margin:0 0 12px; gap:17px; }
+.juryTop h1 { font-size:clamp(19px,2vw,27px); font-weight:850; line-height:1.18; }
+.juryTop select { width:auto; flex:none; font-size:16px; font-weight:800; color:var(--accent); max-width:100%; }
+.juryModel { font-size:14px; color:var(--sub); margin-left:auto; }
+.juryGrid { display:grid; grid-template-columns:minmax(0,1fr) clamp(318px,30%,415px); gap:16px; align-items:start; }
+.juryGrid>* { min-width:0; background:var(--white); border-radius:20px; border:1px solid var(--line); box-shadow:var(--shadow); }
+.juryPlayer { overflow:hidden; container: jury-feed / inline-size; }
+#juryCameras { padding:8px 12px; gap:5px; }
+#juryCameras button { flex:1; white-space:nowrap; padding-inline:6px; border-radius:10px; background:transparent; color:var(--sub); border-color:transparent; }
+#juryCameras button.square { flex:0 0 44px; }
+#juryCameras button[aria-pressed=true],#juryProof button[aria-pressed=true] { background:#ebf6ff; color:var(--button); }
+.juryScreen { position:relative; background:var(--paper); }
+#juryFrame { width:100%; height:clamp(360px,51svh,655px); display:block; cursor:pointer; touch-action:manipulation; }
+.juryLive { position:absolute; left:10px; bottom:10px; font-weight:850; font-size:14px; display:flex; pointer-events:none; }
+.juryLive b { background:var(--mint); color:#162238; border-radius:6px 0 0 6px; padding:6px 9px; letter-spacing:.1em; }
+.juryLive span { background:#101f35eb; color:#fff; padding:6px 10px; border-radius:0 6px 6px 0; }
+.juryTransport { gap:7px; padding:10px 13px 5px; }
+.juryTransport input { flex:1; min-width:20px; }
+.juryTransport output { width:76px; text-align:right; font:700 15px var(--mono); color:var(--accent); white-space:nowrap; }
+.juryTransport .juryRate { font:750 17px var(--mono); min-width:48px; padding:5px; }
+.juryTips { padding:5px 17px 13px; color:#dbe7f6; line-height:1.45; font-size:15px; justify-content:space-between; }
+.juryTips button { flex:none; }
+.juryPanel { padding:18px; }
+.juryHead { justify-content:space-between; }
+.juryHead h2 { display:flex; gap:7px; align-items:center; font-weight:850; font-size:22px; line-height:1.2; }
+.juryHead output { color:var(--accent); font-size:18px; font-weight:800; white-space:nowrap; }
+.juryPanel p { color:#d2deec; font-size:15px; line-height:1.5; margin:8px 0 13px; }
+.juryFields { display:grid; gap:8px; margin:12px 0 14px; }
+.juryCount { display:grid; align-items:center; grid-template-columns:minmax(60px,1fr) 44px minmax(48px,24%) 44px; gap:6px; border-radius:13px; background:#111b2a; padding:9px; position:relative; }
+.juryCount::before { content:''; position:absolute; background:var(--lane); bottom:0; left:9px; right:9px; width:min(var(--share),calc(100% - 18px)); height:3px; border-radius:4px; transition:width .12s ease; }
+.juryCount label { color:var(--lane); line-height:1.15; font:900 26px var(--mono); display:flex; align-items:center; gap:10px; padding-left:6px; }
+.juryCount label::before { content:''; height:22px; width:8px; border-radius:2px; transform:skew(-10deg); background:currentColor; }
+.juryCount:last-child label { font-weight:700; line-height:1.25; font-size:15px; font-family:inherit; display:block; padding-left:1px; }
+.juryCount :is(input,button) { min-width:0; width:100%; height:44px; padding:1px; border:1px solid #405066; border-radius:10px; }
+.juryCount input { font:800 21px var(--mono); color:#fff; text-align:center; background:var(--white); }
+.juryCount button { color:var(--lane); background:var(--soft); }
+.juryCount button:disabled { opacity:.55; }
+.juryPanel .juryPrimary { width:100%; font-size:18px; min-height:52px; }
+.juryRoom .juryPrimary:disabled { opacity:.57; }
+.juryBroadcast { font:900 28px var(--mono); color:var(--mint); display:flex; align-items:center; gap:12px; }
+.juryBroadcast span { font:750 18px/1.2 system-ui; color:var(--ink); }
+#juryReview ol { list-style:none; padding:0; display:grid; gap:6px; }
+#juryReview li { display:flex; gap:12px; align-items:center; padding:13px 12px; background:#121d2e; color:#abc1d6; font-size:16px; font-weight:700; border-radius:10px; }
+#juryReview li[aria-current=true] { color:var(--mint); background:#143c41; box-shadow:inset 3px 0 var(--mint); }
+#juryReview em { font:900 22px var(--mono); }
+#juryReview small { display:block; color:var(--sub); margin:0 0 12px; }
+#juryWinner { color:var(--lane); font-size:26px; }
+.juryBars { display:grid; gap:3px; }
+.juryBar { display:grid; grid-template-columns:72px 1fr 3ch; gap:10px; align-items:center; min-height:21px; color:var(--lane); }
+.juryBar span { background:#101927; border-radius:5px; overflow:hidden; height:8px; }
+.juryBar i { display:block; height:100%; background:currentColor; }
+.juryBar strong { text-align:right; font:750 16px var(--mono); }
+#juryProof button,.juryActions button { flex:1; font-size:15px; line-height:1.2; min-width:0; padding:8px; }
+.juryRepeat { margin:9px auto 0; width:100%; }
+.juryRoom.isWide .juryGrid { grid-template-columns:minmax(0,1fr); }
+.juryRoom.isWide #juryFrame { height:clamp(290px,calc(100svh - 178px),960px); }
+.juryRoom.isWide .juryPanel { width:100%; max-width:600px; justify-self:center; }
+@media (max-width: 960px) {
+ .juryGrid { grid-template-columns:minmax(0,1fr) 286px; gap:10px; }
+ .juryPanel { padding:13px; }
+ .juryCount { gap:4px; padding:7px; }
+ .juryHead h2 { font-size:20px; }
+ .juryHead output { font-size:16px; }
+ #juryWinner { font-size:23px; }
+ #juryCameras,.juryTransport { gap:4px; padding-inline:7px; }
+ #juryCameras button { font-size:15px; padding-inline:3px; }
+ #juryCameras button:not(.square) svg { display:none; }
+ .juryTransport output { font-size:14px; width:65px; }
+ .juryTips { font-size:14px; padding-inline:12px; }
+ .juryActions button svg { display:none; }
 }
-@media (max-width: 370px) {
-  .finish .toggles button span + svg,
-  .finish .toggles button.solid svg,
-  .finish .toggles button[data-act='isolate'] svg {
-    display: none;
+@media (max-width: 750px) {
+ .juryGrid { grid-template-columns:minmax(0,1fr); }
+ .juryTop { gap:8px; margin-bottom:8px; }
+ .juryModel { display:none; }
+ .juryTop h1 { font-size:18px; }
+ .juryTop select { font-size:14px; padding-left:7px; }
+ #juryFrame { height:clamp(308px,84vw,470px); }
+ .juryFields { gap:5px; }
+ .juryCount { grid-template-columns:minmax(56px,1fr) 44px minmax(48px,24%) 44px; padding-block:5px; }
+ .juryPanel { padding:13px 15px; }
+ .juryTransport { padding-top:6px; }
+ #juryCameras { padding-block:5px; }
+ #juryCameras button { font-size:14px; }
+ .juryTop select { flex-shrink:0; }
+ .juryRoom .juryTips { padding-block:2px 9px; }
+}
+@media(max-width:670px) {
+ .w3.finish #studio .investigate nav { grid-template-columns:repeat(4,auto); }
+ .w3.finish #studio .investigate nav button { font-size:14px; }
+}
+@media(max-width:455px) {
+ .w3.finish #studio .investigate nav { grid-template-columns:repeat(2,auto); }
+ .w3.finish #studio .investigate nav button { font-size:14px; }
+ .juryTop h1 { font-size:16px; }
+ #juryCameras button:not(.square) { padding:2px 1px; font-size:14px; flex:1 0 auto; min-width:44px; }
+ #juryCameras,.juryTransport { padding-inline:5px; gap:2px; }
+ .juryTransport button { padding-inline:2px; }
+ .juryTransport output { font-size:14px; width:56px; }
+ .juryRate { padding-inline:3px; }
+ .juryCount:last-child label { font-size:14px; }
+ .juryTips { flex-wrap:wrap; gap:3px; }
+}
+@media(max-width:340px){
+ .juryPanel { padding:10px; }
+ #juryCameras button:not(.square) { letter-spacing:-.025em; }
+ .juryActions button svg { display:none; }
+}
+
+.w3.finish #workspace #juryRound { width:auto; }
+/* Finish-camera lower third remains on the broadcast in projection mode. */
+#juryBanner { position:absolute; inset:0; pointer-events:none; display:flex; align-items:end; padding:10px; }
+.juryPlate { display:inline-flex; align-items:stretch; border-radius:10px; overflow:hidden; box-shadow:0 5px 18px #08132666; }
+.juryPlate strong,.juryPlate span { padding:9px 15px; display:flex; gap:8px; align-items:center; white-space:nowrap; }
+.juryPlate strong { background:var(--lane); color:#0b1830; font-size:clamp(20px,2.2vw,32px); font-weight:950; line-height:1.1; }
+.juryPlate span { color:white; background:#0a182eea; font-size:clamp(16px,1.55vw,22px); font-weight:800; }
+@media (prefers-reduced-motion:no-preference) {
+ .juryPlate { animation:juryFinish .28s ease-out both; }
+ @keyframes juryFinish { from { opacity:0; } }
+}
+.juryExplanation { display:grid; gap:6px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+.juryExplanation>b { color:var(--mint); }
+.juryExplanation div { font-size:15px; line-height:1.45; }
+.juryExplanation small { color:var(--sub); }
+#juryProof { display:flex; justify-content:center; gap:6px; padding:4px 13px; border:none; margin:0; }
+#juryProof button { max-width:240px; }
+.juryCount input[data-vote] { padding:3px 1px; font:800 21px var(--mono); }
+@media(max-width:960px) {
+ #juryProof { gap:4px; padding-inline:7px; }
+ #juryProof button { padding:3px; font-size:14px; }
+ #juryProof button svg { display:none; }
+ #juryBanner { padding:7px; }
+ .juryPlate strong,.juryPlate span { padding:7px 11px; }
+ .juryPlate strong { font-size:20px; }
+ .juryPlate span { font-size:16px; }
+}
+@media(max-width: 455px) {
+ .w3.finish #workspace #juryRound { padding-left:7px; font-size:14px; }
+ .juryPlate strong,.juryPlate span { padding:6px 10px; }
+ .juryPlate strong { font-size:18px; }
+ .juryPlate span { font-size:15px; }
+ .juryPlate svg { width:19px; height:19px; }
+}
+@container jury-feed (max-width: 418px) {
+ .juryTransport { flex-wrap:wrap; gap:3px; justify-content:space-between; padding:5px 8px 1px; }
+ .juryRoom:not(.inReview) #jurySeek { flex:0 0 100%; order:4; width:100%; }
+ .juryRoom:not(.inReview) .juryTransport output { width:auto; font-size:16px; }
+ .juryRoom.inReview #jurySeek { width:100px; }
+ .juryLive { font-size:14px; }
+ .juryLive.pair span { display:none; }
+ .juryLive.pair b { border-radius:5px; }
+ #juryProof button { font-size:14px; }
+}
+
+@media(max-height:500px) and (orientation:landscape) {
+  .juryRoom #juryFrame,.juryRoom.isWide #juryFrame { height:clamp(208px,calc(100svh - 130px),350px); }
+  #juryCameras { padding-block:4px; }
+  .juryRoom .juryTransport { padding-block:5px; }
+  #juryBanner { padding:5px; }
+  .juryPlate strong,.juryPlate span { padding:5px 8px; font-size:15px; }
+  .juryPlate svg { width:17px; height:17px; }
+}
+
+/* Two independent views of the same sprint. */
+.jurySingle,.jurySlot,.juryMetres,.juryColours { display:flex; align-items:center; gap:10px; }
+.jurySingle { flex:1; font-size:18px; padding-inline:6px; color:var(--mint); }
+.jurySingle span { font-size:16px; color:var(--ink); }
+.juryTools { padding:3px 12px 7px; display:flex; justify-content:center; gap:7px; }
+.juryRoom.inReview .juryTools { display:none; }
+.juryTools button { flex:1; max-width:235px; padding-inline:5px; }
+.juryRoom .juryTips { justify-content:center; text-align:center; }
+.juryRunTag { position:absolute; bottom:11px; left:11px; padding:6px 9px; font:800 clamp(14px,1.4vw,20px) var(--mono); background:#08172eea; color:#eaf9ff; border-radius:6px; pointer-events:none; }
+.jurySlot { font-size:18px; font-weight:800; }
+.jurySlot b { background:var(--mint); color:#09232d; padding:5px 10px; border-radius:7px; font:900 20px var(--mono); }
+.jurySlot span { margin-left:auto; font-size:15px; color:var(--sub); }
+.juryIntro h2 { margin:22px 0 16px; font-size:clamp(21px,2vw,28px); line-height:1.35; }
+.juryColours { margin:14px 0 16px; padding-inline:5px; }
+.juryColours b { flex:1; transform:skewX(-9deg); padding-block:7px; font:900 25px var(--mono); text-align:center; background:var(--lane); color:#102338; border-radius:7px; }
+.juryMetres { justify-content:space-between; margin-top:25px; color:var(--mint); font-weight:750; }
+.juryMetres output { font:800 18px var(--mono); }
+.juryCourse { height:10px; position:relative; background:#0c1728; border-radius:6px; margin:9px 0 20px; overflow:hidden; }
+.juryCourse::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(to right,transparent 0 calc(16.6667% - 2px),#1d3353b8 calc(16.6667% - 2px) 16.6667%); }
+.juryCourse i { display:block; height:100%; background:var(--mint); }
+.juryIntro .juryPrompt { margin:12px 0 0; color:var(--sub); font-size:14px; text-align:center; }
+.juryHead small { font-size:14px; color:var(--sub); text-align:right; }
+.juryHead strong { text-align:right; font-size:16px; }
+.juryResult .juryHead { flex-wrap:wrap; }
+#juryCompare { margin:13px 0; }
+#juryCompare table { width:100%; border-spacing:0; table-layout:fixed; font-size:14px; text-align:center; line-height:1.25; }
+#juryCompare th { text-align:center; padding:4px 2px; }
+#juryCompare thead th { color:var(--sub); font-weight:600; }
+#juryCompare th:first-child { width:max(62px,18%); }
+#juryCompare th:last-child { width:max(60px,20%); }
+#juryCompare thead b { color:var(--ink); }
+#juryCompare thead strong { display:block; color:var(--mint); margin:3px 0; font-size:16px; }
+#juryCompare small { font-size:14px; line-height:1.18; }
+#juryCompare tbody th { color:var(--lane); font:900 21px var(--mono); }
+#juryCompare tbody tr:last-child th { font:700 14px/1.2 system-ui; overflow-wrap:anywhere; }
+#juryCompare tr td,#juryCompare tbody th { border-top:1px solid var(--line); height:37px; }
+#juryCompare td { padding:4px 6px; position:relative; text-align:right; font:800 19px var(--mono); }
+#juryCompare td span { position:absolute; inset:5px; border-radius:5px; background:#111c2a; overflow:hidden; }
+#juryCompare td i { display:block; height:100%; background:color-mix(in srgb,var(--lane) 41%,transparent); border-left:0; }
+#juryCompare td b { position:relative; margin-right:6px; color:white; text-shadow:0 1px 3px #172534; }
+#juryCompare td:last-child { padding-inline:0; font-size:17px; text-align:center; }
+#juryCompare .gain { color:var(--mint); }
+#juryCompare .loss { color:#ffb187; }
+#juryCompare .same { color:var(--sub); }
+#juryCompare .juryDiff { font-size:14px; margin:8px 0; }
+#juryCompare .check { color:#ffd592; }
+.juryRoom.isWide #juryFrame { height:clamp(290px,calc(100svh - 204px),960px); }
+@container jury-feed (max-width: 418px) {
+  .juryTools { gap:4px; padding-inline:6px; }
+  .juryTools button { font-size:14px; }
+  .juryTools button svg { display:none; }
+  .jurySingle { font-size:16px; gap:7px; }
+  .jurySingle span { font-size:14px; }
+}
+@media(max-width:960px) {
+  #juryCompare th:last-child { width:60px; }
+  #juryCompare td:last-child { font-size:16px; }
+  #juryCompare thead strong { font-size:15px; }
+  #juryCompare td { padding-inline:3px; }
+}
+@media(max-width:750px){
+  .juryIntro h2 { margin:9px 0; }
+  .juryColours { margin:7px 0; }
+  .juryIntro .juryPrimary { margin-top:4px; }
+  .juryMetres { margin-top:8px; }
+  .juryCourse { margin:5px 0 8px; }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .juryRoom #juryFrame,.juryRoom.isWide #juryFrame { height:clamp(208px,calc(100svh - 130px),350px); }
+}
+
+.pairSource { flex-wrap:wrap; gap:6px; }
+.pairSource .note { flex:1 1 150px; }
+.pairSource button { flex:none; font-size:14px; padding-inline:9px; }
+.pairFilm { container:pair-watch / inline-size; }
+#pairFrame { width:100%; height:clamp(230px,54svh,560px); border-radius:12px; cursor:pointer; touch-action:manipulation; }
+.pairControls { display:flex; gap:7px; align-items:center; margin-top:5px; }
+.pairControls input { flex:1; min-width:44px; }
+.pairControls output { font:750 16px var(--mono); color:var(--accent); }
+.pairFilm p { margin-bottom:0; font-size:15px; line-height:1.45; }
+@container pair-watch (max-width:400px) {
+  .pairControls { flex-wrap:wrap; justify-content:space-between; }
+  .pairControls input { flex:0 0 100%; order:4; }
+  .pairControls button { padding-inline:5px; min-width:44px; }
+  .pairControls output { font-size:14px; }
+}
+@media(max-width:455px) {
+  .pairSource .note { flex-basis:100%; }
+  .pairSource button { width:100%; }
+}
+/* A press keeps its full hit area on touch devices. */
+@media (pointer:coarse) {
+  .w3.finish :is(#studio,#sheet) button:active:not(:disabled) { transform:none; filter:brightness(.88); }
+}
+
+/* The viewing area stays put when the tally replaces the race controls. */
+.juryRoom { overflow-anchor:none; }
+.juryDissolve { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.pairScreen { position:relative; }
+.sprintCaption {
+  pointer-events:none; position:absolute; right:10px; bottom:10px;
+  display:flex; align-items:center; gap:9px; padding:7px 12px; border-radius:8px;
+  font-size:clamp(15px,1.6vw,24px); font-weight:850; line-height:1.2;
+  color:#fff; background:#08172ef5; border:1px solid #f7fffe35;
+}
+.sprintCaption:empty { display:none; }
+.sprintCaption::before {
+  content:""; width:3px; height:14px; border-radius:2px; background:#6af6dc;
+  box-shadow:-5px 0 0 -1px #6af6dc,5px 0 0 -1px #6af6dc; margin-inline:4px;
+}
+.w3.finish :is(.juryTransport,.pairControls) button.sprintSound {
+  color:var(--ink); border:1px solid var(--line); background:var(--white);
+  width:44px; height:44px; padding:0; flex:none;
+}
+.w3.finish :is(.juryTransport,.pairControls) button.sprintSound[aria-pressed=true] {
+  color:var(--mint,#6af6dc); background:#133d43; border-color:#2e655e;
+}
+.w3.finish .sprintSound svg { display:block; }
+@container jury-feed (max-width:486px) {
+  .juryRoom:not(.inReview) .juryTransport {
+    display:grid; grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(66px,1fr); gap:4px;
+    justify-items:stretch; padding:6px 7px 2px;
   }
-  .finish .transport .num {
-    font-size: 10px;
-  }
-  .w3.finish .transport .square {
-    min-width: 34px;
-  }
-  .w3.finish .seg button {
-    padding: 8px 4px;
-  }
-  .w3.finish .seg svg {
-    display: none;
+  .juryRoom:not(.inReview) .juryTransport button { justify-self:center; }
+  .juryRoom:not(.inReview) #jurySeek { order:0; grid-area:2/1/3/5; width:100%; }
+  .juryRoom:not(.inReview) #juryClock { grid-area:2/5/3/6; justify-self:end; font-size:14px; }
+  .juryScreen .sprintCaption { font-size:14px; padding:6px 8px; bottom:9px; right:8px; }
+}
+@container jury-feed (max-width:365px) {
+  .juryScreen:has(.sprintCaption:not(:empty)) .juryLive span { display:none; }
+  .juryScreen:has(.sprintCaption:not(:empty)) .juryLive b { border-radius:6px; }
+  .juryRoom.inReview #jurySeek { width:60px; min-width:0; }
+}
+@container pair-watch (max-width:470px) {
+  .pairControls { flex-wrap:wrap; gap:3px; justify-content:space-between; }
+  .pairControls input { flex:0 0 100%; order:4; }
+  .pairControls button { min-width:44px; padding-inline:3px; }
+  .pairControls output { font-size:14px; }
+}
+
+/* The nearest runner crosses the right edge of the near-angle crop.
+   Keep the subtitle on the open side, clear of spikes and lane labels. */
+@container jury-feed (max-width:670px) {
+  .juryScreen[data-view=before] .sprintCaption { left:9px; right:auto; }
+  .juryScreen[data-view=before]:has(.sprintCaption:not(:empty)) .juryRunTag { display:none; }
+}
+@container pair-watch (max-width:560px) {
+  .pairScreen .sprintCaption { font-size:14px; padding:6px 8px; left:9px; right:auto; }
+}
+
+/* On narrow screens the winner and vote strip use the bottom edge. */
+@container jury-feed (max-width:605px) {
+  .juryScreen .sprintCaption[data-medal] {
+    top:7px; bottom:auto; left:7px; right:auto; font-size:14px;
+    padding:5px 8px; background:#08172e; color:#b9fff1;
   }
 }
