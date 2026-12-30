@@ -1,0 +1,19 @@
+{
+  "base": "6426c55c278e5d52bfe4fedf3613e21b63bb8748",
+  "template": "a87e56224376c06cb071f1519522f79638ee5ccd",
+  "origin": {
+    "template": "https://github.com/evoke-AI-lab/365-app-template",
+    "revision": "1ac2d7291f291a170032b360b342a7d3626c49c7",
+    "series": "january",
+    "id": "016",
+    "slug": "finish-line",
+    "sha256": "1b22d910729b657565b432de7d85fadc5a9afdc3317591c15c119efd08577b1e"
+  },
+  "subject": "finish",
+  "codes": [
+    "track",
+    "jury",
+    "book",
+    "local"
+  ]
+}

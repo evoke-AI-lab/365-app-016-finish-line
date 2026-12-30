@@ -5,12 +5,12 @@
     "en": "At the Finish Line"
   },
   "tagline": {
-    "zh-HK": "鞋尖先到，誰才贏了這一場？",
-    "en": "Who wins if the first shoe belongs to the other runner?"
+    "zh-HK": "換一個角度，誰看起來先衝線？",
+    "en": "Who looks first when you switch cameras?"
   },
   "description": {
-    "zh-HK": "轉換側面和斜角鏡頭，逐格找出軀幹越線的證據。比較兩格畫面，判斷是否足以分出先後。",
-    "en": "Step through synchronised sprint views. Isolate the torsos and collect two frames to support a decision or explain why it is too close to call."
+    "zh-HK": "四人衝線，全班舉手投票。教師輸入票數後播放多角度慢鏡，從正側面核對誰的軀幹先到。再兩人一組逐格取證，判斷何時應保留「證據不足」。",
+    "en": "Four runners, one finish. Vote by show of hands, then let the teacher tally the votes and reveal a multi-angle replay. Check whose torso arrived first. In pairs, decide when the frames are too close to call."
   },
   "audiences": [
     "teacher",
@@ -31,5 +31,9 @@
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-016-finish-line/main/catalogue/preview.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-016-finish-line/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-016-finish-line/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }

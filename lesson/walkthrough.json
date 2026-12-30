@@ -1,0 +1,6 @@
+{
+  "track": ["play", "#workspace .inspectHere", "#workspace .decideHere"],
+  "jury": ["#juryGo, #workspace .juryRoom:not([data-stage^=\"watch\"]) [data-act=\"jplay\"]", "#juryMetres, #juryN0, #juryCompare, #juryReview", "#juryProof, #juryReveal, #juryLock, #juryReview, #juryPoll .juryPrompt"],
+  "book": ["#bookFirst", "#bookVotes", "#card0 [data-act=\"sampling:2\"], #card2 .between"],
+  "local": ["#workspace .dropMovie, #edge", "#filmCanvas, #localSteps", "#clipLimit, #clipNotice"]
+}
