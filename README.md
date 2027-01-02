@@ -68,3 +68,9 @@ Try the oblique view to investigate parallax. Return to Side, choose Torso only 
 The display rounds to milliseconds. The interval comes from the original frame numbers and recording rate. It does not give the winning margin. Revisit both votes and the verified pair in Decisions. Export an image card or add your measurements to a class response and explain the call in your own words before saving its PDF.
 
 Use only authorised clips. Align the yellow guide, estimate the frame rate, mark the torso edges and pin two stills. Arrow keys move the crosshair and Space or Enter places a mark. Decoder-based steps are approximate. Select a still to revisit its time and marks. After changing the guide or dots, choose Update still. The other image stays in place. Undo and Redo on the clip page apply to up to 12 in-memory edits. Media, file names, marks, stills and clip settings stay out of `.dd365`. Get consent before exporting an image card with stills. Export it before confirming removal, resetting or opening another project. Save classroom response PDFs separately.
+
+## 保留作品 · Keep work
+
+在「檔案」可選擇保留作品，預設關閉。保留模擬賽事和評審記錄。自備影片、定格及其標記請另存。裝置副本只適用於同一瀏覽器。若管理員已為本程式開啟 365 帳戶儲存，使用者可另行確認保留帳戶副本，供同一帳戶跨裝置取回。請勿輸入私人資料。在共用電腦只用作品檔，並保留最新的下載檔案作備份。刪除副本後，已開啟的作品仍在本頁。
+
+In Files, keeping work is off by default. Keeps the simulated races and jury records. Local video, stills and their annotations stay separate. A device copy stays in this browser. Where a portal administrator has enabled storage for this app, the user can confirm an account copy for use on another device. Use project files on shared computers. Keep personal details out of the work and download a backup. Removing a copy leaves the current page open.
