@@ -17,6 +17,7 @@ function protectClip(e) {
     e.returnValue = true
   }
 }
+export const hasClip = () => Boolean(src)
 export function removeClip() {
   window.removeEventListener('beforeunload', protectClip)
   if (src) URL.revokeObjectURL(src)

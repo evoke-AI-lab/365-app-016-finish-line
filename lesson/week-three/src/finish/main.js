@@ -1,3 +1,4 @@
+import { hasClip } from './local.js'
 // icons: Flag Film Timer Gauge Trophy ScanLine UsersRound Focus StepBack StepForward FastForward Camera Video Activity Pin Target BookCheck Waypoints PersonStanding
 import {
   $,
@@ -637,6 +638,7 @@ run({
   help,
   output: evidence,
   reading,
+  hasLocalWork: hasClip,
   save: () => state,
   validate: clean,
   load: (s, historyStep = false) => {

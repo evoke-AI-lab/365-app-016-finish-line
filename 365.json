@@ -35,5 +35,43 @@
   "languages": [
     "zh",
     "en"
-  ]
+  ],
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "衝線",
+        "慢鏡",
+        "視差",
+        "證據",
+        "逐格分析",
+        "觀察角度",
+        "田徑"
+      ],
+      "en": [
+        "photo finish",
+        "slow motion",
+        "parallax",
+        "evidence",
+        "frame rate",
+        "camera angle",
+        "athletics"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "播放一次賽事，請全班舉手選出看來最先衝線的選手。教師只記票數。重播時先換拍攝角度，再從正側面逐格找出軀幹抵達終點線前後的兩格。\n\n兩人一組，一人提出名次，一人檢查相鄰畫格是否足以支持判斷。若仍不能分辨，寫下需要補拍的角度或時刻。",
+      "en": "Play one race and take a show of hands. Record only the totals. Replay from a different angle, then use the side view to find the frames just before and after the torso reaches the line.\n\nIn pairs, one pupil proposes a placing and the other tests it against the adjacent frames. If the result remains unclear, describe the view or moment that would help."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "同一畫格有兩位選手過線，可以確定誰較快嗎？",
+          "en": "Can we tell who won if both runners cross in the same frame?"
+        },
+        "answer": {
+          "zh-HK": "先對照前一格，檢查軀幹與終點線的位置。若兩人都在同一段未拍到的時間內過線，這組畫格只能縮小時間範圍。",
+          "en": "Compare their torsos with the line in the preceding frame. If both crossed between the same two frames, those images establish an interval but cannot settle the order."
+        }
+      }
+    ]
+  }
 }
